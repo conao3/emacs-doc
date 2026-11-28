@@ -29,7 +29,7 @@ This is a personal project and is not affiliated with the Free Software Foundati
 
 ![The top page, with links to the three translated manuals and their originals](images/top.png)
 
-The screenshots in this README show the published site archive served locally.
+The screenshot above shows the top page built from `site/index.html`, and the screenshots below show pages of the published site archive; all are served locally.
 
 ## Manuals
 
