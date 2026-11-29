@@ -69560,19 +69560,13 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
 #: build/html/elisp/Columns.html build/html/mono/elisp.html
-#, fuzzy
-#| msgid ""
-#| "The column functions convert between a character position (counting "
-#| "characters from the beginning of the buffer) and a column position "
-#| "(counting screen characters from the beginning of a line)."
 msgid ""
 "The column functions convert between a character position (counting "
 "characters from the beginning of the buffer) and a column position (counting "
 "horizontal screen positions from the beginning of a line)."
-msgstr ""
-"列関数は、文字位置（バッファの先頭から文字数をカウント）と列位置（行の先頭か"
-"ら画面文字数をカウント）を相互に変換します。"
+msgstr "列関数は、文字位置（バッファの先頭から文字数をカウント）と列位置（行の先頭から画面の水平位置をカウント）を相互に変換します。"
 
+# Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
 #: build/html/elisp/Columns.html
 msgid ""
@@ -69596,25 +69590,18 @@ msgid ""
 "invisibility-spec</code> specifies that invisible text should be displayed "
 "as ellipsis (see <a class=\"pxref\" href=\"Invisible-Text.html\">Invisible "
 "Text</a>)."
-msgstr ""
+msgstr "これらの関数は、各文字、画像、および空白領域を、画面上で占有する列数に基づいてカウントします。つまり、文字は表示幅に応じてカウントされ、制御文字は <code class=\"code\">ctl-arrow</code> の値に応じて 2 列または 4 列を占有するものとしてカウントされ、タブは <code class=\"code\">tab-width</code> の値およびタブが始まる列（<a class=\"pxref\" href=\"Usual-Display.html\">一般的な表示規約</a> を参照）に応じた列数を占有するものとしてカウントされ、文字と絵文字の合成シーケンスは、表示に使用されるグリフの幅に基づいてカウントされます。デフォルトでは、文字の表示幅は、その表示に影響を与える表示テーブル（存在する場合）（<a class=\"pxref\" href=\"Display-Tables.html\">表示テーブル</a> を参照）に従い、画像および空白領域は画面上の幅に基づいてカウントされ（<a class=\"pxref\" href=\"Other-Display-Specs.html\">その他の表示仕様</a> を参照）、<code class=\"code\">invisible</code> テキストプロパティを持ち、したがって画面上に表示されない文字は、<code class=\"code\">buffer-invisibility-spec</code> で不可視テキストを省略記号として表示するように指定されていない限り、一切カウントされません（<a class=\"pxref\" href=\"Invisible-Text.html\">不可視テキスト</a> を参照）。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
 #: build/html/elisp/Columns.html build/html/mono/elisp.html
-#, fuzzy
-#| msgid ""
-#| "<span class=\"category-def\">Variable: </span><span><strong class=\"def-"
-#| "name\">command-line-args</strong><a class=\"copiable-link\" href=\"#index-"
-#| "command_002dline_002dargs\"> &para;</a></span>"
 msgid ""
 "<span class=\"category-def\">Variable: </span><span><strong class=\"def-"
 "name\">column-ignore-props</strong><a class=\"copiable-link\" href=\"#index-"
 "column_002dignore_002dprops\"> &para;</a></span>"
-msgstr ""
-"<span class=\"category-def\">変数: </span><span><strong class=\"def-"
-"name\">command-line-args</strong><a class=\"copiable-link\" href=\"#index-"
-"command_002dline_002dargs\"> &para;</a></span>"
+msgstr "<span class=\"category-def\">変数: </span><span><strong class=\"def-name\">column-ignore-props</strong><a class=\"copiable-link\" href=\"#index-column_002dignore_002dprops\"> &para;</a></span>"
 
+# Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Columns.html build/html/mono/elisp.html
 msgid ""
@@ -69628,8 +69615,9 @@ msgid ""
 "class=\"code\">nil</code> when columns are counted for the purposes of "
 "indenting text, because text indentation usually disregards whether and how "
 "the text is shown."
-msgstr ""
+msgstr "この変数が <code class=\"code\">nil</code> 以外の場合、列のカウントでは表示テーブル、表示プロパティ、および不可視プロパティが無視されます。したがって、バッファテキストの文字は、画面上に表示されているか、あるいは適用中の表示テーブルや <code class=\"code\">display</code> プロパティによって表示方法が変わるかにかかわらず、その表示幅に基づいてカウントされます。また、画像は個々の画像ではなく、その背後にあるバッファテキストが表示されているものとしてカウントされます。この変数は、テキストのインデントを目的として列をカウントする際に、<code class=\"code\">nil</code> 以外に設定されることを想定しています。というのも、テキストのインデントでは通常、テキストが表示されているか、またどのように表示されているかは考慮されないためです。"
 
+# Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
 #: build/html/elisp/Columns.html
 msgid ""
@@ -69642,7 +69630,7 @@ msgid ""
 "might not be column 0, because columns are counted in logical order, not in "
 "visual order.  Also, in right-to-left paragraphs, column 0 is the rightmost "
 "one, at the right edge of the window."
-msgstr ""
+msgstr "列番号の計算では、ウィンドウの幅や水平スクロール量は考慮されません。そのため、列の値はウィンドウ幅を超えるなど、任意に大きな値になることがあります。最初の列は0番とされており、通常は最左端の列となりますが、双方向テキストが表示用に再配置される場合（<a class=\"pxref\" href=\"Bidirectional-Display.html\">双方向表示</a>を参照）、列は視覚的な順序ではなく論理的な順序でカウントされるため、画面上の最左端の列が必ずしも列0になるとは限りません。また、右から左へ記述される段落では、列0はウィンドウの右端にある最右端の列となります。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
@@ -69659,21 +69647,12 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Columns.html build/html/mono/elisp.html
-#, fuzzy
-#| msgid ""
-#| "This function returns the horizontal position of point, measured in "
-#| "columns, counting from 0 at the left margin.  The column position is the "
-#| "sum of the widths of all the displayed representations of the characters "
-#| "between the start of the current line and point."
 msgid ""
 "This function returns the horizontal position of point, measured in columns, "
 "counting from 0 at the beginning of the current physical line.  The column "
 "position is the sum of the widths of all the displayed representations of "
 "the characters between the start of the current line and point."
-msgstr ""
-"この関数は、左端を0として列数で計測した、pointの水平位置を返します。列位置"
-"は、現在の行の先頭からpointまでの間に表示されるすべての文字表現の幅の合計とな"
-"ります。"
+msgstr "この関数は、現在の物理行の先頭を0として数え、列単位で測定したpointの水平位置を返します。列位置は、現在の行の先頭からpointまでの範囲に表示されるすべての文字表現の幅の合計となります。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
@@ -176154,16 +176133,10 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><hr><div><dl><dd>
 #: build/html/elisp/Handling-Errors.html build/html/mono/elisp.html
-#, fuzzy
-#| msgid ""
-#| "<a class=\"index-entry-id\" id=\"index-variable-descriptions\"></a> <a "
-#| "class=\"index-entry-id\" id=\"index-option-descriptions\"></a>"
 msgid ""
 "<a class=\"index-entry-id\" id=\"index-error-description\"></a> <a "
 "class=\"index-entry-id\" id=\"index-error-descriptor\"></a>"
-msgstr ""
-"<a class=\"index-entry-id\" id=\"index-variable-descriptions\"></a> <a "
-"class=\"index-entry-id\" id=\"index-option-descriptions\"></a>"
+msgstr "<a class=\"index-entry-id\" id=\"index-error-description\"></a> <a class=\"index-entry-id\" id=\"index-error-descriptor\"></a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><hr><div><dl><dd><p>
@@ -197713,16 +197686,10 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><table><tr><td>
 #: build/html/elisp/Index.html
-#, fuzzy
-#| msgid ""
-#| "<a href=\"Color-Names.html#index-color_002dgray_002dp\"><code>color-gray-"
-#| "p</code></a>"
 msgid ""
 "<a href=\"Columns.html#index-column_002dignore_002dprops\"><code>column-"
 "ignore-props</code></a>"
-msgstr ""
-"<a href=\"Color-Names.html#index-color_002dgray_002dp\"><code>color-gray-p</"
-"code></a>"
+msgstr "<a href=\"Columns.html#index-column_002dignore_002dprops\"><code>column-ignore-props</code></a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><table><tr><td>
@@ -208842,14 +208809,9 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><table><tr><td>
 #: build/html/elisp/Index.html
-#, fuzzy
-#| msgid ""
-#| "<a href=\"Handling-Errors.html#index-error-description\">error "
-#| "description</a>"
 msgid ""
 "<a href=\"Handling-Errors.html#index-error-descriptor\">error descriptor</a>"
-msgstr ""
-"<a href=\"Handling-Errors.html#index-error-description\">エラーの説明</a>"
+msgstr "<a href=\"Handling-Errors.html#index-error-descriptor\">エラー記述子</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><table><tr><td>
@@ -274255,18 +274217,6 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><ol><li><p>
 #: build/html/elisp/JSONRPC-Overview.html build/html/mono/elisp.html
-#, fuzzy
-#| msgid ""
-#| "Finally, and optionally, the <code class=\"code\">jsonrpc-connection</"
-#| "code> subclass should add specializations to the <code "
-#| "class=\"code\">jsonrpc-shutdown</code> and <code class=\"code\">jsonrpc-"
-#| "running-p</code> generic functions if these concepts apply to the "
-#| "transport.  The specialization of <code class=\"code\">jsonrpc-shutdown</"
-#| "code> should ensure the release of any system resources (e.g. processes, "
-#| "timers, etc.) used to listen for messages on the wire.  The "
-#| "specialization of <code class=\"code\">jsonrpc-running-p</code> should "
-#| "tell if these resources are still active or have already been released "
-#| "(via <code class=\"code\">jsonrpc-shutdown</code> or otherwise)."
 msgid ""
 "Finally, and optionally, the <code class=\"code\">jsonrpc-connection</code> "
 "subclass should add specializations to the <code class=\"code\">jsonrpc-"
@@ -274279,17 +274229,7 @@ msgid ""
 "The specialization of <code class=\"code\">jsonrpc-running-p</code> should "
 "tell if these resources are still active or have already been released (via "
 "<code class=\"code\">jsonrpc-shutdown</code> or otherwise)."
-msgstr ""
-"最後に、任意として、<code class=\"code\">jsonrpc-connection</code> サブクラス"
-"は、これらの概念がトランスポートに適用される場合、<code "
-"class=\"code\">jsonrpc-shutdown</code> および <code class=\"code\">jsonrpc-"
-"running-p</code> ジェネリック関数に特化を追加すべきである。<code "
-"class=\"code\">jsonrpc-shutdown</code> の特化は、回線上でメッセージを待ち受け"
-"るために使用されるあらゆるシステムリソース（例：プロセス、タイマーなど）の解"
-"放を確実に行うべきである。<code class=\"code\">jsonrpc-running-p</code> の特"
-"化は、これらのリソースが依然として有効であるか、あるいは（<code "
-"class=\"code\">jsonrpc-shutdown</code> 経由またはその他の方法で）既に解放され"
-"ているかを示すべきである。"
+msgstr "最後に、任意として、<code class=\"code\">jsonrpc-connection</code> サブクラスは、これらの概念がトランスポートに適用される場合、<code class=\"code\">jsonrpc-shutdown</code> および <code class=\"code\">jsonrpc-running-p</code> ジェネリック関数に特化を追加すべきである。<code class=\"code\">jsonrpc-shutdown</code> の特化は、オプションの <var class=\"var\">async</var> 引数が <code class=\"code\">nil</code> でない場合に、ネットワーク上のメッセージ待ち受けに使用されるあらゆるシステムリソース（例：プロセス、タイマーなど）を、ブロックすることなく解放することを保証すべきである。<code class=\"code\">jsonrpc-running-p</code> の特化は、これらのリソースが依然として有効であるか、あるいは（<code class=\"code\">jsonrpc-shutdown</code> 経由またはその他の方法で）既に解放されているかを示すべきである。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><hr><p>
@@ -361845,13 +361785,6 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Quitting-Windows.html build/html/mono/elisp.html
-#, fuzzy
-#| msgid ""
-#| "This function handles <var class=\"var\">window</var> and its buffer "
-#| "after quitting.  The optional argument <var class=\"var\">window</var> "
-#| "must be a live window and defaults to the selected one.  The function "
-#| "takes account of the <var class=\"var\">window</var>&rsquo;s <code "
-#| "class=\"code\">quit-restore</code> parameter."
 msgid ""
 "This function quits <var class=\"var\">window</var> and then performs "
 "additional actions on it and its buffer.  The optional argument <var "
@@ -361859,12 +361792,7 @@ msgid ""
 "selected one.  The function uses the information stored in the <var "
 "class=\"var\">window</var>&rsquo;s <code class=\"code\">quit-restore</code> "
 "and <code class=\"code\">quit-restore-prev</code> parameters."
-msgstr ""
-"この関数は、終了後の <var class=\"var\">window</var> とそのバッファを処理しま"
-"す。オプション引数 <var class=\"var\">window</var> はアクティブなウィンドウで"
-"ある必要があり、デフォルトでは選択中のウィンドウが指定されます。この関数は "
-"<var class=\"var\">window</var> の <code class=\"code\">quit-restore</code> "
-"パラメータを考慮します。"
+msgstr "この関数は <var class=\"var\">window</var> を終了し、その後、そのウィンドウとバッファに対して追加の処理を行います。オプション引数 <var class=\"var\">window</var> はアクティブなウィンドウである必要があり、デフォルトでは選択中のウィンドウが指定されます。この関数は、<var class=\"var\">window</var> の <code class=\"code\">quit-restore</code> および <code class=\"code\">quit-restore-prev</code> パラメータに格納されている情報を使用します。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
@@ -362008,22 +361936,13 @@ msgstr ""
 "ムの処遇は、そのフレームを唯一の引数として <code class=\"code\">frame-auto-"
 "hide-function</code>（後述）を呼び出すことで決定されます。"
 
-# Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><dl><dd><p>
 #: build/html/elisp/Quitting-Windows.html
-#, fuzzy
-#| msgid ""
-#| "This parameter affects the execution of <code class=\"code\">delete-other-"
-#| "windows</code> (see <a class=\"pxref\" href=\"Deleting-"
-#| "Windows.html\">Deleting Windows</a>)."
 msgid ""
 "The abnormal hook <code class=\"code\">window-deletable-functions</code> can "
 "be used to control whether the window should be deleted by this function "
 "(see <a class=\"pxref\" href=\"Deleting-Windows.html\">Deleting Windows</a>)."
-msgstr ""
-"このパラメータは、<code class=\"code\">delete-other-windows</code> の実行に影"
-"響します（<a class=\"pxref\" href=\"Deleting-Windows.html\">ウィンドウの削除"
-"</a>を参照）。"
+msgstr "異常フック <code class=\"code\">window-deletable-functions</code> は、この関数によってウィンドウを削除するかどうかを制御するために使用できます（<a class=\"pxref\" href=\"Deleting-Windows.html\">ウィンドウの削除</a> を参照）。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -375620,23 +375539,13 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Rename-or-Copy.html build/html/mono/elisp.html
-#, fuzzy
-#| msgid ""
-#| "This variable, if non-<code class=\"code\">nil</code>, specifies the same "
-#| "behavior as <code class=\"code\">backup-by-copying-when-mismatch</code>, "
-#| "but only for certain user-id and group-id values: namely, those less than "
-#| "or equal to a certain number.  You set this variable to that number."
 msgid ""
 "This variable, if non-<code class=\"code\">nil</code>, specifies the same "
 "behavior as <code class=\"code\">backup-by-copying-when-mismatch</code>, but "
 "only for certain user-id and (if the system supports it) group-id values: "
 "namely, those less than or equal to a certain number.  You set this variable "
 "to that number."
-msgstr ""
-"この変数が <code class=\"code\">nil</code> 以外の場合、<code "
-"class=\"code\">backup-by-copying-when-mismatch</code> と同じ動作を規定します"
-"が、対象となるのは特定の user-id および group-id の値、すなわちある数値以下の"
-"値のみです。この変数に、その数値を設定してください。"
+msgstr "この変数が <code class=\"code\">nil</code> 以外の場合、<code class=\"code\">backup-by-copying-when-mismatch</code> と同じ動作を規定しますが、対象となるのは特定の user-id および（システムがサポートしている場合の）group-id の値、すなわちある数値以下の値のみです。この変数に、その数値を設定してください。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
@@ -375650,10 +375559,11 @@ msgstr ""
 "code> を 0 に設定すると、ファイルの所有者変更を防ぐ必要がある場合に、スーパー"
 "ユーザーおよびグループ 0 に対してのみコピーによるバックアップが行われます。"
 
+# Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Rename-or-Copy.html build/html/mono/elisp.html
 msgid "The default is 999, except on macOS, where it is 500."
-msgstr ""
+msgstr "デフォルトは999ですが、macOSでは500となります。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><hr><p>
@@ -406901,14 +406811,6 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><dl><dd><p>
 #: build/html/elisp/Signaling-Errors.html
-#, fuzzy
-#| msgid ""
-#| "The argument <var class=\"var\">error-symbol</var> must be an <em "
-#| "class=\"dfn\">error symbol</em>&mdash;a symbol defined with <code "
-#| "class=\"code\">define-error</code>.  This is how Emacs Lisp classifies "
-#| "different sorts of errors.  See <a class=\"xref\" href=\"Error-"
-#| "Symbols.html\">Error Symbols and Condition Names</a>, for a description "
-#| "of error symbols, error conditions and condition names."
 msgid ""
 "The argument <var class=\"var\">error-symbol</var> is usually an <em "
 "class=\"dfn\">error symbol</em>&mdash;a symbol defined with <code "
@@ -406916,24 +406818,11 @@ msgid ""
 "different sorts of errors.  See <a class=\"xref\" href=\"Error-"
 "Symbols.html\">Error Symbols and Condition Names</a>, for a description of "
 "error symbols, error conditions and condition names."
-msgstr ""
-"引数 <var class=\"var\">error-symbol</var> は <em class=\"dfn\">エラーシンボ"
-"ル</em>&mdash;<code class=\"code\">define-error</code> で定義されたシンボルで"
-"ある必要があります。これが Emacs Lisp における各種エラーの分類方法です。エ"
-"ラーシンボル、エラー条件、および条件名の説明については、<a class=\"xref\" "
-"href=\"Error-Symbols.html\">エラーシンボルと条件名</a> を参照してください。"
+msgstr "引数 <var class=\"var\">error-symbol</var> は通常、<em class=\"dfn\">エラーシンボル</em>&mdash;<code class=\"code\">define-error</code> で定義されるシンボルです。これは Emacs Lisp がさまざまな種類のエラーを分類する方法です。エラーシンボル、エラー条件、および条件名の説明については、<a class=\"xref\" href=\"Error-Symbols.html\">エラーシンボルと条件名</a> を参照してください。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><dl><dd><p>
 #: build/html/elisp/Signaling-Errors.html
-#, fuzzy
-#| msgid ""
-#| "Both <var class=\"var\">error-symbol</var> and <var class=\"var\">data</"
-#| "var> are available to any error handlers that handle the error: <code "
-#| "class=\"code\">condition-case</code> binds a local variable to a list of "
-#| "the form <code class=\"code\">(<var class=\"var\">error-symbol</var> .  "
-#| "<var class=\"var\">data</var>)</code> (see <a class=\"pxref\" "
-#| "href=\"Handling-Errors.html\">Writing Code to Handle Errors</a>)."
 msgid ""
 "Instead of an error symbol, <var class=\"var\">error-symbol</var> can also "
 "be an <em class=\"dfn\">error descriptor</em>.  In that case, <var "
@@ -406941,14 +406830,7 @@ msgid ""
 "form is only valid inside a <code class=\"code\">condition-case</code> "
 "handler; see <a class=\"pxref\" href=\"Handling-Errors.html\">Writing Code "
 "to Handle Errors</a>."
-msgstr ""
-"<var class=\"var\">error-symbol</var> と <var class=\"var\">data</var> はどち"
-"らも、そのエラーを処理する任意のエラーハンドラで利用可能です。<code "
-"class=\"code\">condition-case</code> は、ローカル変数を <code "
-"class=\"code\">(<var class=\"var\">error-symbol</var> .  <var "
-"class=\"var\">data</var>)</code> 形式のリストにバインドします（<a "
-"class=\"pxref\" href=\"Handling-Errors.html\">エラー処理コードの書き方</a>を"
-"参照してください）。"
+msgstr "エラー記号の代わりに、<var class=\"var\">error-symbol</var> は <em class=\"dfn\">エラー記述子</em> となることもあります。その場合、<var class=\"var\">data</var> は <code class=\"code\">nil</code> でなければなりません。この形式は <code class=\"code\">condition-case</code> ハンドラ内でのみ有効です。<a class=\"pxref\" href=\"Handling-Errors.html\">エラー処理用のコードの書き方</a> を参照してください。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><hr><div><dl><dd><p>
@@ -531743,14 +531625,6 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/mono/elisp.html
-#, fuzzy
-#| msgid ""
-#| "The argument <var class=\"var\">error-symbol</var> must be an <em "
-#| "class=\"dfn\">error symbol</em>&mdash;a symbol defined with <code "
-#| "class=\"code\">define-error</code>.  This is how Emacs Lisp classifies "
-#| "different sorts of errors.  See <a class=\"xref\" href=\"#Error-"
-#| "Symbols\">Error Symbols and Condition Names</a>, for a description of "
-#| "error symbols, error conditions and condition names."
 msgid ""
 "The argument <var class=\"var\">error-symbol</var> is usually an <em "
 "class=\"dfn\">error symbol</em>&mdash;a symbol defined with <code "
@@ -531758,24 +531632,11 @@ msgid ""
 "different sorts of errors.  See <a class=\"xref\" href=\"#Error-"
 "Symbols\">Error Symbols and Condition Names</a>, for a description of error "
 "symbols, error conditions and condition names."
-msgstr ""
-"引数 <var class=\"var\">error-symbol</var> は <em class=\"dfn\">エラーシンボ"
-"ル</em>&mdash;<code class=\"code\">define-error</code> で定義されたシンボルで"
-"ある必要があります。これが Emacs Lisp における各種エラーの分類方法です。エ"
-"ラーシンボル、エラー条件、および条件名の説明については、<a class=\"xref\" "
-"href=\"#Error-Symbols\">エラーシンボルと条件名</a> を参照してください。"
+msgstr "引数 <var class=\"var\">error-symbol</var> は通常、<em class=\"dfn\">エラーシンボル</em>&mdash;<code class=\"code\">define-error</code> で定義されたシンボルです。これは Emacs Lisp がさまざまな種類のエラーを分類する方法です。エラーシンボル、エラー条件、および条件名の説明については、<a class=\"xref\" href=\"#Error-Symbols\">エラーシンボルと条件名</a> を参照してください。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/mono/elisp.html
-#, fuzzy
-#| msgid ""
-#| "Both <var class=\"var\">error-symbol</var> and <var class=\"var\">data</"
-#| "var> are available to any error handlers that handle the error: <code "
-#| "class=\"code\">condition-case</code> binds a local variable to a list of "
-#| "the form <code class=\"code\">(<var class=\"var\">error-symbol</var> .  "
-#| "<var class=\"var\">data</var>)</code> (see <a class=\"pxref\" "
-#| "href=\"#Handling-Errors\">Writing Code to Handle Errors</a>)."
 msgid ""
 "Instead of an error symbol, <var class=\"var\">error-symbol</var> can also "
 "be an <em class=\"dfn\">error descriptor</em>.  In that case, <var "
@@ -531783,14 +531644,7 @@ msgid ""
 "form is only valid inside a <code class=\"code\">condition-case</code> "
 "handler; see <a class=\"pxref\" href=\"#Handling-Errors\">Writing Code to "
 "Handle Errors</a>."
-msgstr ""
-"<var class=\"var\">error-symbol</var> と <var class=\"var\">data</var> はどち"
-"らも、そのエラーを処理する任意のエラーハンドラで利用可能です。<code "
-"class=\"code\">condition-case</code> は、ローカル変数を <code "
-"class=\"code\">(<var class=\"var\">error-symbol</var> .  <var "
-"class=\"var\">data</var>)</code> 形式のリストにバインドします（<a "
-"class=\"pxref\" href=\"#Handling-Errors\">エラー処理用のコードの書き方</a>を"
-"参照してください）。"
+msgstr "エラー記号の代わりに、<var class=\"var\">error-symbol</var> は <em class=\"dfn\">エラー記述子</em> となることもあります。その場合、<var class=\"var\">data</var> は <code class=\"code\">nil</code> でなければなりません。この形式は <code class=\"code\">condition-case</code> ハンドラ内でのみ有効です。<a class=\"pxref\" href=\"#Handling-Errors\">エラー処理用のコードの書き方</a> を参照してください。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><hr><div><dl><dd><p>
@@ -570877,22 +570731,13 @@ msgstr ""
 "移動されます（<a class=\"pxref\" href=\"#Buffer-List\">バッファリスト</a> を"
 "参照）。"
 
-# Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/mono/elisp.html
-#, fuzzy
-#| msgid ""
-#| "This parameter affects the execution of <code class=\"code\">delete-other-"
-#| "windows</code> (see <a class=\"pxref\" href=\"#Deleting-"
-#| "Windows\">Deleting Windows</a>)."
 msgid ""
 "The abnormal hook <code class=\"code\">window-deletable-functions</code> can "
 "be used to control whether the window should be deleted by this function "
 "(see <a class=\"pxref\" href=\"#Deleting-Windows\">Deleting Windows</a>)."
-msgstr ""
-"このパラメータは、<code class=\"code\">delete-other-windows</code> の実行に影"
-"響します（<a class=\"pxref\" href=\"#Deleting-Windows\">ウィンドウの削除</a>"
-"を参照）。"
+msgstr "異常フック <code class=\"code\">window-deletable-functions</code> は、この関数によってウィンドウを削除するかどうかを制御するために使用できます（<a class=\"pxref\" href=\"#Deleting-Windows\">ウィンドウの削除</a> を参照）。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
@@ -582921,6 +582766,7 @@ msgstr ""
 "rel=\"contents\">目次</a>]</span><span class=\"nav-button\">[<a "
 "href=\"#Index\" title=\"索引\" rel=\"index\">索引</a>]</span>"
 
+# Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
 #: build/html/mono/elisp.html
 msgid ""
@@ -582943,8 +582789,9 @@ msgid ""
 "all, unless <code class=\"code\">buffer-invisibility-spec</code> specifies "
 "that invisible text should be displayed as ellipsis (see <a class=\"pxref\" "
 "href=\"#Invisible-Text\">Invisible Text</a>)."
-msgstr ""
+msgstr "これらの関数は、各文字、画像、および空白領域を、画面上で占有する列数に基づいてカウントします。つまり、文字は表示幅に応じてカウントされ、制御文字は <code class=\"code\">ctl-arrow</code> の値に応じて 2 列または 4 列を占有するものとしてカウントされ、タブは <code class=\"code\">tab-width</code> の値およびタブが始まる列（<a class=\"pxref\" href=\"#Usual-Display\">一般的な表示規約</a> を参照）に応じた列数を占有するものとしてカウントされ、文字と絵文字の合成シーケンスは、表示に使用されるグリフの幅に基づいてカウントされます。デフォルトでは、文字の表示幅は、その表示に影響を与える表示テーブル（存在する場合）（<a class=\"pxref\" href=\"#Display-Tables\">表示テーブル</a> を参照）に従い、画像と空白領域は画面上の幅に基づいてカウントされ（<a class=\"pxref\" href=\"#Other-Display-Specs\">その他の表示仕様</a> を参照）、<code class=\"code\">invisible</code> テキストプロパティを持ち、したがって画面上に表示されない文字は、<code class=\"code\">buffer-invisibility-spec</code> で不可視テキストを省略記号として表示するように指定されていない限り、一切カウントされません（<a class=\"pxref\" href=\"#Invisible-Text\">不可視テキスト</a> を参照）。"
 
+# Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
 #: build/html/mono/elisp.html
 msgid ""
@@ -582957,7 +582804,7 @@ msgid ""
 "might not be column 0, because columns are counted in logical order, not in "
 "visual order.  Also, in right-to-left paragraphs, column 0 is the rightmost "
 "one, at the right edge of the window."
-msgstr ""
+msgstr "列番号の計算では、ウィンドウの幅や水平スクロール量は考慮されません。そのため、列の値はウィンドウ幅を超えるなど、任意に大きな値になることがあります。最初の列は0番とされており、通常は最左端の列となりますが、双方向テキストが表示用に再配置される場合（<a class=\"pxref\" href=\"#Bidirectional-Display\">双方向表示</a>を参照）、列は視覚的な順序ではなく論理的な順序でカウントされるため、画面上の最左端の列が必ずしも列0になるとは限りません。また、右から左へ記述される段落では、列0はウィンドウの右端にある最右端の列となります。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
@@ -620019,16 +619866,10 @@ msgstr "<a href=\"#index-column_002d0\"><code>column-0</code></a>"
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><div><table><tr><td>
 #: build/html/mono/elisp.html
-#, fuzzy
-#| msgid ""
-#| "<a href=\"#index-command_002dline_002dargs\"><code>command-line-args</"
-#| "code></a>"
 msgid ""
 "<a href=\"#index-column_002dignore_002dprops\"><code>column-ignore-props</"
 "code></a>"
-msgstr ""
-"<a href=\"#index-command_002dline_002dargs\"><code>command-line-args</code></"
-"a>"
+msgstr "<a href=\"#index-column_002dignore_002dprops\"><code>column-ignore-props</code></a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><div><table><tr><td>
@@ -629047,10 +628888,8 @@ msgstr "<a href=\"#index-error-description\">エラーの説明</a>"
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><div><table><tr><td>
 #: build/html/mono/elisp.html
-#, fuzzy
-#| msgid "<a href=\"#index-error-description\">error description</a>"
 msgid "<a href=\"#index-error-descriptor\">error descriptor</a>"
-msgstr "<a href=\"#index-error-description\">エラーの説明</a>"
+msgstr "<a href=\"#index-error-descriptor\">エラー記述子</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><div><table><tr><td>
