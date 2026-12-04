@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Mark the translated pages as Japanese, add the machine translation notice
-# that links to the original page, and copy the images and the top page.
+# that links to the original page, and finish the site's assets and metadata.
 set -euo pipefail
 
 html=$1
@@ -29,3 +29,6 @@ cp "$html"/eintr/*.png "$dist/eintr/"
 cp "$html"/eintr/*.png "$dist/mono/"
 sed -e "s|@VERSION@|$version|g" -e "s|@REVISION@|$revision|g" -e "s|@SHORT_REVISION@|$short|g" \
 	site/index.html >"$dist/index.html"
+cp -R site/og "$dist/"
+cp site/icon.jpg site/404.html site/_headers site/robots.txt site/llms.txt "$dist/"
+python3 scripts/inject-seo.py "$dist"

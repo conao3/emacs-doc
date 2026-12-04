@@ -29,6 +29,7 @@
             gnumake
             gnused
             po4a
+            python3
             texinfo
             wrangler
             inputs'.plamo-tr-po.packages.default
