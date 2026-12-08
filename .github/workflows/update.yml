@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
       - uses: cachix/install-nix-action@v32.1.0
       - name: Extract the msgids of the latest Emacs manuals
         run: nix develop --command make fetch-latest pot
@@ -40,3 +42,4 @@ jobs:
             git commit -m "Update the site for Emacs $(cut -c1-10 EMACS_REVISION)"
             git push
           fi
+          git push origin HEAD:refs/heads/deploy

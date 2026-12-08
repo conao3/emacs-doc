@@ -59,9 +59,9 @@ The manuals follow the master branch of [Emacs](https://github.com/emacs-mirror/
 
 ### Updates and deployment
 
-You run the `Update` workflow by hand (`gh workflow run update.yml`). It runs `make fetch-latest pot site stats package`, uploads `build/dist.tar.zst` to the release `site`, and commits `EMACS_REVISION`, `SITE_SHA256`, and the updated `po/*.ja.po`. A new or changed paragraph stays in English until you run `make translate` locally, push the catalogs, and run `Update` again.
+You run the `Update` workflow by hand (`gh workflow run update.yml`). It runs `make fetch-latest pot site stats package`, uploads `build/dist.tar.zst` to the release `site`, commits `EMACS_REVISION`, `SITE_SHA256`, and the updated `po/*.ja.po` to `master`, and pushes `HEAD` to the `deploy` branch. A new or changed paragraph stays in English until you run `make translate` locally, push the catalogs, and run `Update` again.
 
-Workers Builds deploys the Worker on every push to `master` with the build command `make fetch-site` and the deploy command `npx wrangler deploy`, so the repository holds no Cloudflare credentials. If a push carries a `SITE_SHA256` that does not match the archive in the release, the build fails and the deployed site stays as it is.
+Workers Builds deploys the Worker on pushes to the `deploy` branch (pushed by `Update` or the manual `Deploy` workflow `deploy.yml`) with the build command `make fetch-site` and the deploy command `npx wrangler deploy`, so normal pushes to `master` do not trigger a deployment and the repository holds no Cloudflare credentials. If a push carries a `SITE_SHA256` that does not match the archive in the release, the build fails and the deployed site stays as it is.
 
 ## Correcting a translation
 
