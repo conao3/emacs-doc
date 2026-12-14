@@ -100,10 +100,11 @@ def manual_metadata(manual, title, description, canonical):
         "description": description,
     }
     return "\n".join([
-        meta("author", "conao3 (Naoya Yamashita)"),
+        meta("author", "conao3"),
         meta("theme-color", "#ffffff"),
-        '<link rel="icon" href="/icon.jpg">',
-        '<link rel="apple-touch-icon" href="/icon.jpg">',
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+        '<link rel="icon" href="/favicon.ico" sizes="32x32">',
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
         f'<link rel="canonical" href="{escape(canonical)}">',
         *(meta(f"og:{key}", value, "property") for key, value in og.items()),
         meta("twitter:card", "summary_large_image"),

@@ -30,5 +30,5 @@ cp "$html"/eintr/*.png "$dist/mono/"
 sed -e "s|@VERSION@|$version|g" -e "s|@REVISION@|$revision|g" -e "s|@SHORT_REVISION@|$short|g" \
 	site/index.html >"$dist/index.html"
 cp -R site/og "$dist/"
-cp site/icon.jpg site/404.html site/_headers site/robots.txt site/llms.txt "$dist/"
+cp site/icon.jpg site/favicon.svg site/favicon.ico site/apple-touch-icon.png site/404.html site/_headers site/robots.txt site/llms.txt "$dist/"
 python3 scripts/inject-seo.py "$dist"
