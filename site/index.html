@@ -55,14 +55,41 @@
 }
 </script>
 <style>
-body { max-width: 44em; margin: 2em auto; padding: 0 1em; font-family: sans-serif; line-height: 1.7; color: #222; }
-h1 { font-size: 1.6em; }
+body { min-height: 100svh; display: flex; flex-direction: column; margin: 0; font-family: sans-serif; line-height: 1.7; color: #222; }
+main { max-width: 44em; width: 100%; margin: 0 auto; padding: 2em 1em 3em; flex: 1; box-sizing: border-box; }
+.title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .8em; margin: .67em 0; }
+h1 { font-size: 1.6em; margin: 0; }
+.byline { color: #666; font-size: .9em; text-decoration: none; }
+.byline:hover { color: #3f356e; text-decoration: underline; }
 li { margin: .4em 0; }
 small { color: #555; }
+footer { width: 100%; border-top: 1px solid #e5e5e5; background: #f7f7f5; font-size: .9em; }
+.footer-inner { max-width: 56em; margin: 0 auto; padding: 2em 1em; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2em 3em; }
+.profile { display: flex; gap: .75em; align-items: flex-start; }
+.avatar { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; }
+.profile p { margin: 0; }
+.name { font-weight: 600; }
+.bio { color: #555; }
+.links { display: flex; flex-wrap: wrap; gap: .5em; margin-top: 1em; }
+.links a { display: inline-flex; align-items: center; padding: .25em .8em; border: 1px solid #ddd; border-radius: 999px; background: #fff; color: #333; font-size: .9em; text-decoration: none; line-height: 1.5; }
+.links a:hover { border-color: #3f356e; color: #3f356e; }
+.links a.primary { border-color: #c5c0dc; background: #f1effa; color: #3f356e; font-weight: 600; }
+.links a.primary:hover { background: #e6e2f5; }
+.writeup { color: #222; font-weight: 600; text-underline-offset: 3px; }
+.writeup:hover { color: #3f356e; }
+.writeup span { color: #3f356e; margin-left: .2em; }
+.summary { margin: .4em 0 1.5em; color: #555; }
+.source { color: #333; text-underline-offset: 3px; }
+.source:hover { color: #3f356e; }
+@media (max-width: 720px) { .footer-inner { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
+<main>
+<div class="title">
 <h1>GNU Emacs マニュアル (機械翻訳)</h1>
+<a class="byline" href="https://s.conao3.com/ja/portfolio/" target="_blank" rel="noopener">by conao3</a>
+</div>
 <p>GNU Emacs @VERSION@ (<a href="https://github.com/emacs-mirror/emacs/commit/@REVISION@">@SHORT_REVISION@</a>) に同梱されているマニュアルを、<a href="https://translate.preferredai.jp/">PLaMo 翻訳</a>で日本語に機械翻訳したものです。Emacs の開発版 (master) に合わせて手動で更新します。原文が変わった段落は、訳し直すまで英語のまま表示します。</p>
 <ul>
 <li><a href="emacs/index.html">GNU Emacs マニュアル</a> (<a href="mono/emacs.html">1 ページ版</a>) <small>(原文: <a href="https://www.gnu.org/software/emacs/manual/html_node/emacs/index.html">The Emacs Editor</a> / <a href="https://www.gnu.org/software/emacs/manual/html_mono/emacs.html">1 ページ版</a>)</small></li>
@@ -71,5 +98,32 @@ small { color: #555; }
 </ul>
 <p>機械翻訳のため誤訳を含むことがあります。正確な内容は原文を参照してください。人が訳した日本語版には <a href="https://ayatakesi.github.io/">ayatakesi さんの翻訳</a>があります。</p>
 <p><small>原文と翻訳のライセンスは GNU Free Documentation License 1.3 以降です。翻訳の元になる PO ファイルと生成の手順は <a href="https://github.com/conao3/emacs-doc">conao3/emacs-doc</a> にあります。この翻訳は Free Software Foundation、GNU プロジェクト、Preferred Networks とは関係ありません。</small></p>
+</main>
+<footer>
+<div class="footer-inner">
+<section>
+<div class="profile">
+<img class="avatar" src="/icon.jpg" alt="conao3" width="40" height="40" loading="lazy">
+<div>
+<p class="name">conao3</p>
+<p class="bio">バックエンドと Web 開発を中心に、OSS や開発ツールを制作しています。</p>
+</div>
+</div>
+<nav class="links" aria-label="作者の活動リンク">
+<a class="primary" href="https://s.conao3.com/" target="_blank" rel="noopener">ブログ (Conao3 Notes)</a>
+<a class="primary" href="https://s.conao3.com/ja/portfolio/" target="_blank" rel="noopener">ポートフォリオ</a>
+<a href="https://s.conao3.com/sites/" target="_blank" rel="noopener">公開ツール一覧</a>
+<a href="https://s.conao3.com/ja/contributions/" target="_blank" rel="noopener">OSS 貢献</a>
+<a href="https://github.com/conao3" target="_blank" rel="noopener">GitHub</a>
+<a href="https://x.com/conao_3" target="_blank" rel="noopener">X (@conao_3)</a>
+</nav>
+</section>
+<section>
+<a class="writeup" href="https://s.conao3.com/blog/2026/12e5f6" target="_blank" rel="noopener">APIトークンを持たずにGitHub ActionsのビルドをCloudflare Workersへデプロイする<span aria-hidden="true">&#8599;</span></a>
+<p class="summary">このサイトで採用している、GitHub Release と Workers Builds を使ったトークンレス配信の仕組みを解説しています。</p>
+<a class="source" href="https://github.com/conao3/emacs-doc" target="_blank" rel="noopener">GitHub (conao3/emacs-doc)</a>
+</section>
+</div>
+</footer>
 </body>
 </html>
