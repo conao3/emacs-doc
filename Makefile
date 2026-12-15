@@ -70,6 +70,7 @@ fetch-site:
 	rm -rf $(DIST_DIR)
 	mkdir $(DIST_DIR)
 	tar --zstd -xf $(SITE_ARCHIVE) -C $(DIST_DIR)
+	cp site/_headers $(DIST_DIR)/_headers
 
 .PHONY: deploy
 deploy:
