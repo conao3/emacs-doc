@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: conao 3\n"
-"POT-Creation-Date: 2026-11-29 00:31+0000\n"
+"POT-Creation-Date: 2026-12-20 16:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -19016,7 +19016,7 @@ msgstr ""
 #: build/html/elisp/Regexp-Functions.html build/html/elisp/Rx-Notation.html
 #: build/html/elisp/Size-Parameters.html
 #: build/html/elisp/Synchronous-Processes.html
-#: build/html/elisp/Text-Comparison.html
+#: build/html/elisp/Text-Comparison.html build/html/elisp/Text-Properties.html
 #: build/html/elisp/Text-Representations.html
 #: build/html/elisp/Using-Interactive.html
 #: build/html/elisp/Variable-Scoping.html build/html/elisp/Variables.html
@@ -28158,11 +28158,19 @@ msgstr "<a class=\"index-entry-id\" id=\"index-base-64-encoding\"></a>"
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
 #: build/html/elisp/Base-64.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "Base 64 code is used in email to encode a sequence of 8-bit bytes as a "
+#| "longer sequence of <abbr class=\"acronym\">ASCII</abbr> graphic "
+#| "characters.  It is defined in Internet RFC<a class=\"footnote\" "
+#| "id=\"DOCF27\" href=\"#FOOT27\"><sup>27</sup></a>2045 and also in RFC "
+#| "4648.  This section describes the functions for converting to and from "
+#| "this code."
 msgid ""
 "Base 64 code is used in email to encode a sequence of 8-bit bytes as a "
 "longer sequence of <abbr class=\"acronym\">ASCII</abbr> graphic characters.  "
-"It is defined in Internet RFC<a class=\"footnote\" id=\"DOCF27\" "
-"href=\"#FOOT27\"><sup>27</sup></a>2045 and also in RFC 4648.  This section "
+"It is defined in Internet RFC<a class=\"footnote\" id=\"DOCF28\" "
+"href=\"#FOOT28\"><sup>28</sup></a>2045 and also in RFC 4648.  This section "
 "describes the functions for converting to and from this code."
 msgstr ""
 "Base 64コードは、電子メールにおいて8ビットバイトのシーケンスを、より長い"
@@ -28411,8 +28419,8 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><h5>
 #: build/html/elisp/Base-64.html build/html/mono/elisp.html
-msgid "<a id=\"FOOT27\" href=\"#DOCF27\">(27)</a>"
-msgstr "<a id=\"FOOT27\" href=\"#DOCF27\">(27)</a>"
+msgid "<a id=\"FOOT28\" href=\"#DOCF28\">(28)</a>"
+msgstr "<a id=\"FOOT28\" href=\"#DOCF28\">(28)</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -56615,6 +56623,30 @@ msgid ""
 "                     '(comment t face highlight))\n"
 msgstr ""
 
+#. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
+#: build/html/elisp/Changing-Properties.html build/html/mono/elisp.html
+msgid ""
+"And here&rsquo;s an example of using something other than a symbol to "
+"&ldquo;name&rdquo; a property:"
+msgstr ""
+
+#. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><div><pre>
+#: build/html/elisp/Changing-Properties.html build/html/mono/elisp.html
+#, no-wrap
+msgid ""
+"(setq my-prop '(a . b))\n"
+"(add-text-properties <var class=\"var\">start</var> <var class=\"var\">end</var>\n"
+"                     '(my-cons 42 face highlight))\n"
+msgstr ""
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
+#: build/html/elisp/Changing-Properties.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid "The string is inserted literally."
+msgid "This is used rather rarely."
+msgstr "文字列はリテラルで挿入されます。"
+
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dt>
 #: build/html/elisp/Changing-Properties.html build/html/mono/elisp.html
@@ -59976,13 +60008,25 @@ msgstr "<code class=\"code\">decomposition</code>"
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Character-Properties.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "Corresponds to the Unicode properties <code "
+#| "class=\"code\">Decomposition_Type</code> and <code "
+#| "class=\"code\">Decomposition_Value</code>.  The value is a list, whose "
+#| "first element may be a symbol representing a compatibility formatting "
+#| "tag, such as <code class=\"code\">small</code><a class=\"footnote\" "
+#| "id=\"DOCF29\" href=\"#FOOT29\"><sup>29</sup></a>; the other elements are "
+#| "characters that give the compatibility decomposition sequence of this "
+#| "character.  For characters that don&rsquo;t have decomposition sequences, "
+#| "and for unassigned codepoints, the value is a list with a single member, "
+#| "the character itself."
 msgid ""
 "Corresponds to the Unicode properties <code "
 "class=\"code\">Decomposition_Type</code> and <code "
 "class=\"code\">Decomposition_Value</code>.  The value is a list, whose first "
 "element may be a symbol representing a compatibility formatting tag, such as "
-"<code class=\"code\">small</code><a class=\"footnote\" id=\"DOCF29\" "
-"href=\"#FOOT29\"><sup>29</sup></a>; the other elements are characters that "
+"<code class=\"code\">small</code><a class=\"footnote\" id=\"DOCF30\" "
+"href=\"#FOOT30\"><sup>30</sup></a>; the other elements are characters that "
 "give the compatibility decomposition sequence of this character.  For "
 "characters that don&rsquo;t have decomposition sequences, and for unassigned "
 "codepoints, the value is a list with a single member, the character itself."
@@ -60693,8 +60737,8 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><h5>
 #: build/html/elisp/Character-Properties.html build/html/mono/elisp.html
-msgid "<a id=\"FOOT29\" href=\"#DOCF29\">(29)</a>"
-msgstr "<a id=\"FOOT29\" href=\"#DOCF29\">(29)</a>"
+msgid "<a id=\"FOOT30\" href=\"#DOCF30\">(30)</a>"
+msgstr "<a id=\"FOOT30\" href=\"#DOCF30\">(30)</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -67883,6 +67927,18 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><ul><li>
 #: build/html/elisp/Coding-Conventions.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "You should choose a short word to distinguish your program from other "
+#| "Lisp programs.  The names of all global symbols in your program, that is "
+#| "the names of variables, constants, and functions, should begin with that "
+#| "chosen prefix.  Separate the prefix from the rest of the name with a "
+#| "hyphen, &lsquo;<samp class=\"samp\">-</samp>&rsquo;.  This practice helps "
+#| "avoid name conflicts, since all global variables in Emacs Lisp share the "
+#| "same name space, and all functions share another name space<a "
+#| "class=\"footnote\" id=\"DOCF38\" href=\"#FOOT38\"><sup>38</sup></a>.  Use "
+#| "two hyphens to separate prefix and name if the symbol is not meant to be "
+#| "used by other packages."
 msgid ""
 "You should choose a short word to distinguish your program from other Lisp "
 "programs.  The names of all global symbols in your program, that is the "
@@ -67891,7 +67947,7 @@ msgid ""
 "<samp class=\"samp\">-</samp>&rsquo;.  This practice helps avoid name "
 "conflicts, since all global variables in Emacs Lisp share the same name "
 "space, and all functions share another name space<a class=\"footnote\" "
-"id=\"DOCF38\" href=\"#FOOT38\"><sup>38</sup></a>.  Use two hyphens to "
+"id=\"DOCF39\" href=\"#FOOT39\"><sup>39</sup></a>.  Use two hyphens to "
 "separate prefix and name if the symbol is not meant to be used by other "
 "packages."
 msgstr ""
@@ -68386,8 +68442,8 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><h5>
 #: build/html/elisp/Coding-Conventions.html build/html/mono/elisp.html
-msgid "<a id=\"FOOT38\" href=\"#DOCF38\">(38)</a>"
-msgstr "<a id=\"FOOT38\" href=\"#DOCF38\">(38)</a>"
+msgid "<a id=\"FOOT39\" href=\"#DOCF39\">(39)</a>"
+msgstr "<a id=\"FOOT39\" href=\"#DOCF39\">(39)</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -69564,7 +69620,9 @@ msgid ""
 "The column functions convert between a character position (counting "
 "characters from the beginning of the buffer) and a column position (counting "
 "horizontal screen positions from the beginning of a line)."
-msgstr "列関数は、文字位置（バッファの先頭から文字数をカウント）と列位置（行の先頭から画面の水平位置をカウント）を相互に変換します。"
+msgstr ""
+"列関数は、文字位置（バッファの先頭から文字数をカウント）と列位置（行の先頭か"
+"ら画面の水平位置をカウント）を相互に変換します。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -69590,7 +69648,23 @@ msgid ""
 "invisibility-spec</code> specifies that invisible text should be displayed "
 "as ellipsis (see <a class=\"pxref\" href=\"Invisible-Text.html\">Invisible "
 "Text</a>)."
-msgstr "これらの関数は、各文字、画像、および空白領域を、画面上で占有する列数に基づいてカウントします。つまり、文字は表示幅に応じてカウントされ、制御文字は <code class=\"code\">ctl-arrow</code> の値に応じて 2 列または 4 列を占有するものとしてカウントされ、タブは <code class=\"code\">tab-width</code> の値およびタブが始まる列（<a class=\"pxref\" href=\"Usual-Display.html\">一般的な表示規約</a> を参照）に応じた列数を占有するものとしてカウントされ、文字と絵文字の合成シーケンスは、表示に使用されるグリフの幅に基づいてカウントされます。デフォルトでは、文字の表示幅は、その表示に影響を与える表示テーブル（存在する場合）（<a class=\"pxref\" href=\"Display-Tables.html\">表示テーブル</a> を参照）に従い、画像および空白領域は画面上の幅に基づいてカウントされ（<a class=\"pxref\" href=\"Other-Display-Specs.html\">その他の表示仕様</a> を参照）、<code class=\"code\">invisible</code> テキストプロパティを持ち、したがって画面上に表示されない文字は、<code class=\"code\">buffer-invisibility-spec</code> で不可視テキストを省略記号として表示するように指定されていない限り、一切カウントされません（<a class=\"pxref\" href=\"Invisible-Text.html\">不可視テキスト</a> を参照）。"
+msgstr ""
+"これらの関数は、各文字、画像、および空白領域を、画面上で占有する列数に基づい"
+"てカウントします。つまり、文字は表示幅に応じてカウントされ、制御文字は <code "
+"class=\"code\">ctl-arrow</code> の値に応じて 2 列または 4 列を占有するものと"
+"してカウントされ、タブは <code class=\"code\">tab-width</code> の値およびタブ"
+"が始まる列（<a class=\"pxref\" href=\"Usual-Display.html\">一般的な表示規約</"
+"a> を参照）に応じた列数を占有するものとしてカウントされ、文字と絵文字の合成"
+"シーケンスは、表示に使用されるグリフの幅に基づいてカウントされます。デフォル"
+"トでは、文字の表示幅は、その表示に影響を与える表示テーブル（存在する場合）"
+"（<a class=\"pxref\" href=\"Display-Tables.html\">表示テーブル</a> を参照）に"
+"従い、画像および空白領域は画面上の幅に基づいてカウントされ（<a "
+"class=\"pxref\" href=\"Other-Display-Specs.html\">その他の表示仕様</a> を参"
+"照）、<code class=\"code\">invisible</code> テキストプロパティを持ち、した"
+"がって画面上に表示されない文字は、<code class=\"code\">buffer-invisibility-"
+"spec</code> で不可視テキストを省略記号として表示するように指定されていない限"
+"り、一切カウントされません（<a class=\"pxref\" href=\"Invisible-Text.html\">"
+"不可視テキスト</a> を参照）。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
@@ -69599,7 +69673,10 @@ msgid ""
 "<span class=\"category-def\">Variable: </span><span><strong class=\"def-"
 "name\">column-ignore-props</strong><a class=\"copiable-link\" href=\"#index-"
 "column_002dignore_002dprops\"> &para;</a></span>"
-msgstr "<span class=\"category-def\">変数: </span><span><strong class=\"def-name\">column-ignore-props</strong><a class=\"copiable-link\" href=\"#index-column_002dignore_002dprops\"> &para;</a></span>"
+msgstr ""
+"<span class=\"category-def\">変数: </span><span><strong class=\"def-"
+"name\">column-ignore-props</strong><a class=\"copiable-link\" href=\"#index-"
+"column_002dignore_002dprops\"> &para;</a></span>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
@@ -69615,7 +69692,17 @@ msgid ""
 "class=\"code\">nil</code> when columns are counted for the purposes of "
 "indenting text, because text indentation usually disregards whether and how "
 "the text is shown."
-msgstr "この変数が <code class=\"code\">nil</code> 以外の場合、列のカウントでは表示テーブル、表示プロパティ、および不可視プロパティが無視されます。したがって、バッファテキストの文字は、画面上に表示されているか、あるいは適用中の表示テーブルや <code class=\"code\">display</code> プロパティによって表示方法が変わるかにかかわらず、その表示幅に基づいてカウントされます。また、画像は個々の画像ではなく、その背後にあるバッファテキストが表示されているものとしてカウントされます。この変数は、テキストのインデントを目的として列をカウントする際に、<code class=\"code\">nil</code> 以外に設定されることを想定しています。というのも、テキストのインデントでは通常、テキストが表示されているか、またどのように表示されているかは考慮されないためです。"
+msgstr ""
+"この変数が <code class=\"code\">nil</code> 以外の場合、列のカウントでは表示"
+"テーブル、表示プロパティ、および不可視プロパティが無視されます。したがって、"
+"バッファテキストの文字は、画面上に表示されているか、あるいは適用中の表示テー"
+"ブルや <code class=\"code\">display</code> プロパティによって表示方法が変わる"
+"かにかかわらず、その表示幅に基づいてカウントされます。また、画像は個々の画像"
+"ではなく、その背後にあるバッファテキストが表示されているものとしてカウントさ"
+"れます。この変数は、テキストのインデントを目的として列をカウントする際に、"
+"<code class=\"code\">nil</code> 以外に設定されることを想定しています。という"
+"のも、テキストのインデントでは通常、テキストが表示されているか、またどのよう"
+"に表示されているかは考慮されないためです。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -69630,7 +69717,14 @@ msgid ""
 "might not be column 0, because columns are counted in logical order, not in "
 "visual order.  Also, in right-to-left paragraphs, column 0 is the rightmost "
 "one, at the right edge of the window."
-msgstr "列番号の計算では、ウィンドウの幅や水平スクロール量は考慮されません。そのため、列の値はウィンドウ幅を超えるなど、任意に大きな値になることがあります。最初の列は0番とされており、通常は最左端の列となりますが、双方向テキストが表示用に再配置される場合（<a class=\"pxref\" href=\"Bidirectional-Display.html\">双方向表示</a>を参照）、列は視覚的な順序ではなく論理的な順序でカウントされるため、画面上の最左端の列が必ずしも列0になるとは限りません。また、右から左へ記述される段落では、列0はウィンドウの右端にある最右端の列となります。"
+msgstr ""
+"列番号の計算では、ウィンドウの幅や水平スクロール量は考慮されません。そのた"
+"め、列の値はウィンドウ幅を超えるなど、任意に大きな値になることがあります。最"
+"初の列は0番とされており、通常は最左端の列となりますが、双方向テキストが表示用"
+"に再配置される場合（<a class=\"pxref\" href=\"Bidirectional-Display.html\">双"
+"方向表示</a>を参照）、列は視覚的な順序ではなく論理的な順序でカウントされるた"
+"め、画面上の最左端の列が必ずしも列0になるとは限りません。また、右から左へ記述"
+"される段落では、列0はウィンドウの右端にある最右端の列となります。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
@@ -69652,7 +69746,10 @@ msgid ""
 "counting from 0 at the beginning of the current physical line.  The column "
 "position is the sum of the widths of all the displayed representations of "
 "the characters between the start of the current line and point."
-msgstr "この関数は、現在の物理行の先頭を0として数え、列単位で測定したpointの水平位置を返します。列位置は、現在の行の先頭からpointまでの範囲に表示されるすべての文字表現の幅の合計となります。"
+msgstr ""
+"この関数は、現在の物理行の先頭を0として数え、列単位で測定したpointの水平位置"
+"を返します。列位置は、現在の行の先頭からpointまでの範囲に表示されるすべての文"
+"字表現の幅の合計となります。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
@@ -94894,8 +94991,8 @@ msgstr ""
 #, no-wrap
 msgid ""
 "(font-lock-add-keywords 'c-mode\n"
-" '((&quot;\\\\&lt;\\\\(FIXME\\\\):&quot; 1 font-lock-warning-face prepend)\n"
-"   (&quot;\\\\&lt;\\\\(and\\\\|or\\\\|not\\\\)\\\\&gt;&quot; . font-lock-keyword-face)))\n"
+" '((&quot;\\\\&lt;\\\\(FIXME\\\\):&quot; 1 'font-lock-warning-face prepend)\n"
+"   (&quot;\\\\&lt;\\\\(and\\\\|or\\\\|not\\\\)\\\\&gt;&quot; . 'font-lock-keyword-face)))\n"
 msgstr ""
 
 # Machine-translated by PLaMo Translate.
@@ -94916,9 +95013,9 @@ msgid ""
 "(add-hook 'c-mode-hook\n"
 " (lambda ()\n"
 "  (font-lock-add-keywords nil\n"
-"   '((&quot;\\\\&lt;\\\\(FIXME\\\\):&quot; 1 font-lock-warning-face prepend)\n"
+"   '((&quot;\\\\&lt;\\\\(FIXME\\\\):&quot; 1 'font-lock-warning-face prepend)\n"
 "     (&quot;\\\\&lt;\\\\(and\\\\|or\\\\|not\\\\)\\\\&gt;&quot; .\n"
-"      font-lock-keyword-face)))))\n"
+"      'font-lock-keyword-face)))))\n"
 msgstr ""
 
 # Machine-translated by PLaMo Translate.
@@ -110549,6 +110646,16 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><dl><dd><p>
 #: build/html/elisp/Desktop-Notifications.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "The file name of the notification icon.  If set to <code "
+#| "class=\"code\">nil</code>, no icon is displayed.  The default is <code "
+#| "class=\"code\">notifications-application-icon</code>.  If the value is a "
+#| "string, the function interprets it as a file name and converts to "
+#| "absolute by using <code class=\"code\">expand-file-name</code>; if it is "
+#| "a symbol, the function will use its name (which is useful when using the "
+#| "Icon Naming Specification <a class=\"footnote\" id=\"DOCF37\" "
+#| "href=\"#FOOT37\"><sup>37</sup></a>)."
 msgid ""
 "The file name of the notification icon.  If set to <code class=\"code\">nil</"
 "code>, no icon is displayed.  The default is <code "
@@ -110556,7 +110663,7 @@ msgid ""
 "string, the function interprets it as a file name and converts to absolute "
 "by using <code class=\"code\">expand-file-name</code>; if it is a symbol, "
 "the function will use its name (which is useful when using the Icon Naming "
-"Specification <a class=\"footnote\" id=\"DOCF37\" href=\"#FOOT37\"><sup>37</"
+"Specification <a class=\"footnote\" id=\"DOCF38\" href=\"#FOOT38\"><sup>38</"
 "sup></a>)."
 msgstr ""
 "通知アイコンのファイル名。<code class=\"code\">nil</code> に設定すると、アイ"
@@ -111819,8 +111926,8 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><h5>
 #: build/html/elisp/Desktop-Notifications.html build/html/mono/elisp.html
-msgid "<a id=\"FOOT37\" href=\"#DOCF37\">(37)</a>"
-msgstr "<a id=\"FOOT37\" href=\"#DOCF37\">(37)</a>"
+msgid "<a id=\"FOOT38\" href=\"#DOCF38\">(38)</a>"
+msgstr "<a id=\"FOOT38\" href=\"#DOCF38\">(38)</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -121796,6 +121903,16 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><ul><li>
 #: build/html/elisp/Documentation-Tips.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "Try to avoid using abbreviations such as &ldquo;e.g.&rdquo; (for "
+#| "&ldquo;for example&rdquo;), &ldquo;i.e.&rdquo; (for &ldquo;that "
+#| "is&rdquo;), &ldquo;no.&rdquo; (for &ldquo;number&rdquo;), "
+#| "&ldquo;cf.&rdquo; (for &ldquo;compare&rdquo;/&ldquo;see also&rdquo;) and "
+#| "&ldquo;w.r.t.&rdquo; (for &ldquo;with respect to&rdquo;) as much as "
+#| "possible.  It is almost always clearer and easier to read the expanded "
+#| "version.<a class=\"footnote\" id=\"DOCF39\" href=\"#FOOT39\"><sup>39</"
+#| "sup></a>"
 msgid ""
 "Try to avoid using abbreviations such as &ldquo;e.g.&rdquo; (for &ldquo;for "
 "example&rdquo;), &ldquo;i.e.&rdquo; (for &ldquo;that is&rdquo;), "
@@ -121803,7 +121920,7 @@ msgid ""
 "&ldquo;compare&rdquo;/&ldquo;see also&rdquo;) and &ldquo;w.r.t.&rdquo; (for "
 "&ldquo;with respect to&rdquo;) as much as possible.  It is almost always "
 "clearer and easier to read the expanded version.<a class=\"footnote\" "
-"id=\"DOCF39\" href=\"#FOOT39\"><sup>39</sup></a>"
+"id=\"DOCF40\" href=\"#FOOT40\"><sup>40</sup></a>"
 msgstr ""
 "「e.g.」（「for example」の略）、「i.e.」（「that is」の略）、「no.」"
 "（「number」の略）、「cf.」（「compare」／「see also」の略）、および"
@@ -121896,8 +122013,10 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><h5>
 #: build/html/elisp/Documentation-Tips.html build/html/mono/elisp.html
-msgid "<a id=\"FOOT39\" href=\"#DOCF39\">(39)</a>"
-msgstr "<a id=\"FOOT39\" href=\"#DOCF39\">(39)</a>"
+#, fuzzy
+#| msgid "<a id=\"FOOT4\" href=\"#DOCF4\">(4)</a>"
+msgid "<a id=\"FOOT40\" href=\"#DOCF40\">(40)</a>"
+msgstr "<a id=\"FOOT4\" href=\"#DOCF4\">(4)</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -141110,10 +141229,19 @@ msgstr "<a class=\"index-entry-id\" id=\"index-face-name\"></a>"
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
 #: build/html/elisp/Faces.html
+#, fuzzy
+#| msgid ""
+#| "More commonly, a face is referred to via a <em class=\"dfn\">face name</"
+#| "em>: a Lisp symbol associated with a set of face attributes<a "
+#| "class=\"footnote\" id=\"DOCF33\" href=\"#FOOT33\"><sup>33</sup></a>.  "
+#| "Named faces are defined using the <code class=\"code\">defface</code> "
+#| "macro (see <a class=\"pxref\" href=\"Defining-Faces.html\">Defining "
+#| "Faces</a>).  Emacs comes with several standard named faces (see <a "
+#| "class=\"pxref\" href=\"Basic-Faces.html\">Basic Faces</a>)."
 msgid ""
 "More commonly, a face is referred to via a <em class=\"dfn\">face name</em>: "
 "a Lisp symbol associated with a set of face attributes<a class=\"footnote\" "
-"id=\"DOCF33\" href=\"#FOOT33\"><sup>33</sup></a>.  Named faces are defined "
+"id=\"DOCF34\" href=\"#FOOT34\"><sup>34</sup></a>.  Named faces are defined "
 "using the <code class=\"code\">defface</code> macro (see <a class=\"pxref\" "
 "href=\"Defining-Faces.html\">Defining Faces</a>).  Emacs comes with several "
 "standard named faces (see <a class=\"pxref\" href=\"Basic-Faces.html\">Basic "
@@ -141249,8 +141377,8 @@ msgstr "<a href=\"Low_002dLevel-Font.html\">低レベルフォント表現</a>"
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><h5>
 #: build/html/elisp/Faces.html build/html/mono/elisp.html
-msgid "<a id=\"FOOT33\" href=\"#DOCF33\">(33)</a>"
-msgstr "<a id=\"FOOT33\" href=\"#DOCF33\">(33)</a>"
+msgid "<a id=\"FOOT34\" href=\"#DOCF34\">(34)</a>"
+msgstr "<a id=\"FOOT34\" href=\"#DOCF34\">(34)</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -151550,10 +151678,27 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
 #: build/html/elisp/Font-Selection.html
+#, fuzzy
+#| msgid ""
+#| "Before Emacs can draw a character on a graphical display, it must select "
+#| "a <em class=\"dfn\">font</em> for that character<a class=\"footnote\" "
+#| "id=\"DOCF34\" href=\"#FOOT34\"><sup>34</sup></a>.  See <a data-"
+#| "manual=\"emacs\" href=\"https://www.gnu.org/software/emacs/manual/"
+#| "html_node/emacs/Fonts.html#Fonts\">Fonts</a> in <cite class=\"cite\">The "
+#| "GNU Emacs Manual</cite>.  Normally, Emacs automatically chooses a font "
+#| "based on the faces assigned to that character&mdash;specifically, the "
+#| "face attributes <code class=\"code\">:family</code>, <code "
+#| "class=\"code\">:weight</code>, <code class=\"code\">:slant</code>, and "
+#| "<code class=\"code\">:width</code> (see <a class=\"pxref\" href=\"Face-"
+#| "Attributes.html\">Face Attributes</a>).  The choice of font also depends "
+#| "on the character to be displayed; some fonts can only display a limited "
+#| "set of characters.  If no available font exactly fits the requirements, "
+#| "Emacs looks for the <em class=\"dfn\">closest matching font</em>.  The "
+#| "variables in this section control how Emacs makes this selection."
 msgid ""
 "Before Emacs can draw a character on a graphical display, it must select a "
 "<em class=\"dfn\">font</em> for that character<a class=\"footnote\" "
-"id=\"DOCF34\" href=\"#FOOT34\"><sup>34</sup></a>.  See <a data-"
+"id=\"DOCF35\" href=\"#FOOT35\"><sup>35</sup></a>.  See <a data-"
 "manual=\"emacs\" href=\"https://www.gnu.org/software/emacs/manual/html_node/"
 "emacs/Fonts.html#Fonts\">Fonts</a> in <cite class=\"cite\">The GNU Emacs "
 "Manual</cite>.  Normally, Emacs automatically chooses a font based on the "
@@ -151864,8 +152009,8 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><h5>
 #: build/html/elisp/Font-Selection.html build/html/mono/elisp.html
-msgid "<a id=\"FOOT34\" href=\"#DOCF34\">(34)</a>"
-msgstr "<a id=\"FOOT34\" href=\"#DOCF34\">(34)</a>"
+msgid "<a id=\"FOOT35\" href=\"#DOCF35\">(35)</a>"
+msgstr "<a id=\"FOOT35\" href=\"#DOCF35\">(35)</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -176136,7 +176281,9 @@ msgstr ""
 msgid ""
 "<a class=\"index-entry-id\" id=\"index-error-description\"></a> <a "
 "class=\"index-entry-id\" id=\"index-error-descriptor\"></a>"
-msgstr "<a class=\"index-entry-id\" id=\"index-error-description\"></a> <a class=\"index-entry-id\" id=\"index-error-descriptor\"></a>"
+msgstr ""
+"<a class=\"index-entry-id\" id=\"index-error-description\"></a> <a "
+"class=\"index-entry-id\" id=\"index-error-descriptor\"></a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><hr><div><dl><dd><p>
@@ -182131,6 +182278,22 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><p>
 #: build/html/elisp/Image-Descriptors.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "Image descriptors which define image dimensions, <code "
+#| "class=\"code\">:width</code>, <code class=\"code\">:height</code>, <code "
+#| "class=\"code\">:max-width</code> and <code class=\"code\">:max-height</"
+#| "code>, may take either an integer, which represents the dimension in "
+#| "pixels, or a pair <code class=\"code\">(<var class=\"var\">value</var> . "
+#| "em)</code>, where <var class=\"var\">value</var> is the dimension&rsquo;s "
+#| "length in <em class=\"dfn\">ems</em><a class=\"footnote\" id=\"DOCF36\" "
+#| "href=\"#FOOT36\"><sup>36</sup></a>.  One em is equivalent to the size of "
+#| "the font and <var class=\"var\">value</var> may be an integer or a "
+#| "float.  Also, dimension can be specified in <code class=\"code\">(<var "
+#| "class=\"var\">value</var> . ch)</code> and <code class=\"code\">(<var "
+#| "class=\"var\">value</var> . cw)</code> forms, where <code "
+#| "class=\"code\">ch</code> means height of the canonical character and "
+#| "<code class=\"code\">cw</code> means width of the canonical character."
 msgid ""
 "Image descriptors which define image dimensions, <code "
 "class=\"code\">:width</code>, <code class=\"code\">:height</code>, <code "
@@ -182138,8 +182301,8 @@ msgid ""
 "code>, may take either an integer, which represents the dimension in pixels, "
 "or a pair <code class=\"code\">(<var class=\"var\">value</var> . em)</code>, "
 "where <var class=\"var\">value</var> is the dimension&rsquo;s length in <em "
-"class=\"dfn\">ems</em><a class=\"footnote\" id=\"DOCF36\" "
-"href=\"#FOOT36\"><sup>36</sup></a>.  One em is equivalent to the size of the "
+"class=\"dfn\">ems</em><a class=\"footnote\" id=\"DOCF37\" "
+"href=\"#FOOT37\"><sup>37</sup></a>.  One em is equivalent to the size of the "
 "font and <var class=\"var\">value</var> may be an integer or a float.  Also, "
 "dimension can be specified in <code class=\"code\">(<var "
 "class=\"var\">value</var> . ch)</code> and <code class=\"code\">(<var "
@@ -183208,8 +183371,8 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><h5>
 #: build/html/elisp/Image-Descriptors.html build/html/mono/elisp.html
-msgid "<a id=\"FOOT36\" href=\"#DOCF36\">(36)</a>"
-msgstr "<a id=\"FOOT36\" href=\"#DOCF36\">(36)</a>"
+msgid "<a id=\"FOOT37\" href=\"#DOCF37\">(37)</a>"
+msgstr "<a id=\"FOOT37\" href=\"#DOCF37\">(37)</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -183368,10 +183531,15 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><p>
 #: build/html/elisp/Image-Formats.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "On some platforms, the built-in image support that doesn&rsquo;t require "
+#| "any optional libraries includes BMP images.<a class=\"footnote\" "
+#| "id=\"DOCF35\" href=\"#FOOT35\"><sup>35</sup></a>"
 msgid ""
 "On some platforms, the built-in image support that doesn&rsquo;t require any "
-"optional libraries includes BMP images.<a class=\"footnote\" id=\"DOCF35\" "
-"href=\"#FOOT35\"><sup>35</sup></a>"
+"optional libraries includes BMP images.<a class=\"footnote\" id=\"DOCF36\" "
+"href=\"#FOOT36\"><sup>36</sup></a>"
 msgstr ""
 "一部のプラットフォームでは、オプションライブラリを必要としない組み込みの画像"
 "サポートにBMP画像が含まれています。<a class=\"footnote\" id=\"DOCF35\" "
@@ -183473,8 +183641,8 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><h5>
 #: build/html/elisp/Image-Formats.html build/html/mono/elisp.html
-msgid "<a id=\"FOOT35\" href=\"#DOCF35\">(35)</a>"
-msgstr "<a id=\"FOOT35\" href=\"#DOCF35\">(35)</a>"
+msgid "<a id=\"FOOT36\" href=\"#DOCF36\">(36)</a>"
+msgstr "<a id=\"FOOT36\" href=\"#DOCF36\">(36)</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -197689,7 +197857,9 @@ msgstr ""
 msgid ""
 "<a href=\"Columns.html#index-column_002dignore_002dprops\"><code>column-"
 "ignore-props</code></a>"
-msgstr "<a href=\"Columns.html#index-column_002dignore_002dprops\"><code>column-ignore-props</code></a>"
+msgstr ""
+"<a href=\"Columns.html#index-column_002dignore_002dprops\"><code>column-"
+"ignore-props</code></a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><table><tr><td>
@@ -208811,7 +208981,8 @@ msgstr ""
 #: build/html/elisp/Index.html
 msgid ""
 "<a href=\"Handling-Errors.html#index-error-descriptor\">error descriptor</a>"
-msgstr "<a href=\"Handling-Errors.html#index-error-descriptor\">エラー記述子</a>"
+msgstr ""
+"<a href=\"Handling-Errors.html#index-error-descriptor\">エラー記述子</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><table><tr><td>
@@ -274229,7 +274400,19 @@ msgid ""
 "The specialization of <code class=\"code\">jsonrpc-running-p</code> should "
 "tell if these resources are still active or have already been released (via "
 "<code class=\"code\">jsonrpc-shutdown</code> or otherwise)."
-msgstr "最後に、任意として、<code class=\"code\">jsonrpc-connection</code> サブクラスは、これらの概念がトランスポートに適用される場合、<code class=\"code\">jsonrpc-shutdown</code> および <code class=\"code\">jsonrpc-running-p</code> ジェネリック関数に特化を追加すべきである。<code class=\"code\">jsonrpc-shutdown</code> の特化は、オプションの <var class=\"var\">async</var> 引数が <code class=\"code\">nil</code> でない場合に、ネットワーク上のメッセージ待ち受けに使用されるあらゆるシステムリソース（例：プロセス、タイマーなど）を、ブロックすることなく解放することを保証すべきである。<code class=\"code\">jsonrpc-running-p</code> の特化は、これらのリソースが依然として有効であるか、あるいは（<code class=\"code\">jsonrpc-shutdown</code> 経由またはその他の方法で）既に解放されているかを示すべきである。"
+msgstr ""
+"最後に、任意として、<code class=\"code\">jsonrpc-connection</code> サブクラス"
+"は、これらの概念がトランスポートに適用される場合、<code "
+"class=\"code\">jsonrpc-shutdown</code> および <code class=\"code\">jsonrpc-"
+"running-p</code> ジェネリック関数に特化を追加すべきである。<code "
+"class=\"code\">jsonrpc-shutdown</code> の特化は、オプションの <var "
+"class=\"var\">async</var> 引数が <code class=\"code\">nil</code> でない場合"
+"に、ネットワーク上のメッセージ待ち受けに使用されるあらゆるシステムリソース"
+"（例：プロセス、タイマーなど）を、ブロックすることなく解放することを保証すべ"
+"きである。<code class=\"code\">jsonrpc-running-p</code> の特化は、これらのリ"
+"ソースが依然として有効であるか、あるいは（<code class=\"code\">jsonrpc-"
+"shutdown</code> 経由またはその他の方法で）既に解放されているかを示すべきであ"
+"る。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><hr><p>
@@ -326000,16 +326183,31 @@ msgid "No debugging output.  This is the default."
 msgstr "デバッグ出力なし。これがデフォルトです。"
 
 # Machine-translated by PLaMo Translate.
-#. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><dl><dd><p>
+#. type: Content of: <html><body><div><hr><dl><dd><dl><dd><p>
 #: build/html/elisp/Native_002dCompilation-Variables.html
-#: build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "If a daemon was requested, it calls <code class=\"code\">server-start</"
+#| "code>.  (On POSIX systems, if a background daemon was requested, it then "
+#| "detaches from the controlling terminal.)  See <a data-manual=\"emacs\" "
+#| "href=\"https://www.gnu.org/software/emacs/manual/html_node/emacs/Emacs-"
+#| "Server.html#Emacs-Server\">Emacs Server</a> in <cite class=\"cite\">The "
+#| "GNU Emacs Manual</cite>."
 msgid ""
 "Emit debugging symbols with the native code.  This allows easier debugging "
-"of the native code with debuggers such as <code class=\"command\">gdb</code>."
+"of the native code with debuggers such as <code class=\"command\">gdb</"
+"code>.  On GNU systems, it also improves the quality of output produced when "
+"Emacs crashes and produces a backtrace.  See <a data-manual=\"emacs\" "
+"href=\"https://www.gnu.org/software/emacs/manual/html_node/emacs/"
+"Crashing.html#Crashing\">When Emacs Crashes</a> in <cite class=\"cite\">The "
+"GNU Emacs Manual</cite>."
 msgstr ""
-"ネイティブコードと共にデバッグシンボルを出力します。これにより、<code "
-"class=\"command\">gdb</code>などのデバッガを用いてネイティブコードをより容易"
-"にデバッグできるようになります。"
+"デーモンがリクエストされた場合、<code class=\"code\">server-start</code>を呼"
+"び出します。（POSIXシステムでは、バックグラウンドデーモンがリクエストされた場"
+"合、制御端末からデタッチします。）<cite class=\"cite\">The GNU Emacs Manual</"
+"cite>の<a data-manual=\"emacs\" href=\"https://www.gnu.org/software/emacs/"
+"manual/html_node/emacs/Emacs-Server.html#Emacs-Server\">Emacs Server</a>を参"
+"照してください。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><dl><dd><p>
@@ -360038,11 +360236,18 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dt>
 #: build/html/elisp/Progress.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "<span class=\"category-def\">Macro: </span><span><strong class=\"def-"
+#| "name\">with-delayed-message</strong> <var class=\"def-var-"
+#| "arguments\">(timeout message) body&hellip;</var><a class=\"copiable-"
+#| "link\" href=\"#index-with_002ddelayed_002dmessage\"> &para;</a></span>"
 msgid ""
 "<span class=\"category-def\">Macro: </span><span><strong class=\"def-"
 "name\">with-delayed-message</strong> <var class=\"def-var-"
-"arguments\">(timeout message) body&hellip;</var><a class=\"copiable-link\" "
-"href=\"#index-with_002ddelayed_002dmessage\"> &para;</a></span>"
+"arguments\">(timeout message &amp;optional temp) body&hellip;</var><a "
+"class=\"copiable-link\" href=\"#index-with_002ddelayed_002dmessage\"> &para;"
+"</a></span>"
 msgstr ""
 "<span class=\"category-def\">マクロ: </span><span><strong class=\"def-"
 "name\">with-delayed-message</strong> <var class=\"def-var-"
@@ -360092,6 +360297,41 @@ msgid ""
 msgstr ""
 "<var class=\"var\">message</var> 要素は <var class=\"var\">body</var> よりも"
 "先に評価され、メッセージの表示有無にかかわらず、常に評価されます。"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
+#: build/html/elisp/Progress.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "If the optional argument <var class=\"var\">pixelwise</var> is non-<code "
+#| "class=\"code\">nil</code>, <var class=\"var\">delta</var> is interpreted "
+#| "as pixels."
+msgid ""
+"If the optional argument <var class=\"var\">temp</var> is not <code "
+"class=\"code\">nil</code>, the previous message will be restored after <var "
+"class=\"var\">body</var> finishes:"
+msgstr ""
+"オプション引数 <var class=\"var\">pixelwise</var> が <code "
+"class=\"code\">nil</code> 以外の場合、<var class=\"var\">delta</var> はピクセ"
+"ルとして解釈されます。"
+
+#. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><div><pre>
+#: build/html/elisp/Progress.html build/html/mono/elisp.html
+#, no-wrap
+msgid ""
+"(with-delayed-message (2 &quot;Delayed!&quot; t)\n"
+"  (message nil)  ; clear echo area\n"
+"  (dotimes (_ 5)\n"
+"    (sleep-for 1)\n"
+"    (sit-for 0)))\n"
+msgstr ""
+
+#. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
+#: build/html/elisp/Progress.html build/html/mono/elisp.html
+msgid ""
+"In this example, the message will be shown temporarily, but after the body "
+"finishes, the echo area will be cleared again."
+msgstr ""
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><hr><p>
@@ -360621,11 +360861,18 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><p>
 #: build/html/elisp/Property-Search.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "These functions do not move point; instead, they return a position (or "
+#| "<code class=\"code\">nil</code>).  Remember that a position is always "
+#| "between two characters; the position returned by these functions is "
+#| "between two characters with different properties."
 msgid ""
-"These functions do not move point; instead, they return a position (or <code "
-"class=\"code\">nil</code>).  Remember that a position is always between two "
-"characters; the position returned by these functions is between two "
-"characters with different properties."
+"These functions do not scan text characters, they scan text properties and "
+"overlays, so they do not move point; instead, they return a position (or "
+"<code class=\"code\">nil</code>).  Remember that a position is always "
+"between two characters; the position returned by these functions is between "
+"two characters with different properties."
 msgstr ""
 "これらの関数はポイントを移動させず、代わりに位置（または <code "
 "class=\"code\">nil</code>）を返します。位置は常に2つの文字の間にあることに留"
@@ -360649,13 +360896,21 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Property-Search.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "The function scans the text forward from position <var class=\"var\">pos</"
+#| "var> in the string or buffer <var class=\"var\">object</var> until it "
+#| "finds a change in some text property, then returns the position of the "
+#| "change.  In other words, it returns the position of the first character "
+#| "beyond <var class=\"var\">pos</var> whose properties are not identical to "
+#| "those of the character just after <var class=\"var\">pos</var>."
 msgid ""
-"The function scans the text forward from position <var class=\"var\">pos</"
-"var> in the string or buffer <var class=\"var\">object</var> until it finds "
-"a change in some text property, then returns the position of the change.  In "
-"other words, it returns the position of the first character beyond <var "
-"class=\"var\">pos</var> whose properties are not identical to those of the "
-"character just after <var class=\"var\">pos</var>."
+"The function scans the text properties in the string or buffer <var "
+"class=\"var\">object</var> at or after position <var class=\"var\">pos</var> "
+"until it finds a change in some text property, then returns the position of "
+"the change.  In other words, it returns the position of the first character "
+"beyond <var class=\"var\">pos</var> whose properties are not identical to "
+"those of the character just after <var class=\"var\">pos</var>."
 msgstr ""
 "この関数は、文字列またはバッファ <var class=\"var\">object</var> の位置 <var "
 "class=\"var\">pos</var> からテキストを前方にスキャンし、何らかのテキストプロ"
@@ -360667,11 +360922,17 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Property-Search.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "If <var class=\"var\">limit</var> is non-<code class=\"code\">nil</code>, "
+#| "then the scan ends at position <var class=\"var\">limit</var>.  If there "
+#| "is no property change before that point, this function returns <var "
+#| "class=\"var\">limit</var>."
 msgid ""
 "If <var class=\"var\">limit</var> is non-<code class=\"code\">nil</code>, "
-"then the scan ends at position <var class=\"var\">limit</var>.  If there is "
-"no property change before that point, this function returns <var "
-"class=\"var\">limit</var>."
+"then the function doesn&rsquo;t examine text properties at or after position "
+"<var class=\"var\">limit</var>.  If there is no property change before that "
+"point, this function returns <var class=\"var\">limit</var>."
 msgstr ""
 "<var class=\"var\">limit</var> が <code class=\"code\">nil</code> でない場"
 "合、スキャンは位置 <var class=\"var\">limit</var> で終了します。その時点まで"
@@ -360738,12 +360999,21 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Property-Search.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "This is like <code class=\"code\">next-property-change</code>, but scans "
+#| "back from <var class=\"var\">pos</var> instead of forward.  If the value "
+#| "is non-<code class=\"code\">nil</code>, it is a position less than or "
+#| "equal to <var class=\"var\">pos</var>; it equals <var class=\"var\">pos</"
+#| "var> only if <var class=\"var\">limit</var> equals <var "
+#| "class=\"var\">pos</var>."
 msgid ""
-"This is like <code class=\"code\">next-property-change</code>, but scans "
-"back from <var class=\"var\">pos</var> instead of forward.  If the value is "
-"non-<code class=\"code\">nil</code>, it is a position less than or equal to "
-"<var class=\"var\">pos</var>; it equals <var class=\"var\">pos</var> only if "
-"<var class=\"var\">limit</var> equals <var class=\"var\">pos</var>."
+"This is like <code class=\"code\">next-property-change</code>, but it "
+"examines text properties at or before <var class=\"var\">pos</var> instead "
+"of after it.  If the value is non-<code class=\"code\">nil</code>, it is a "
+"position less than or equal to <var class=\"var\">pos</var>; it equals <var "
+"class=\"var\">pos</var> only if <var class=\"var\">limit</var> equals <var "
+"class=\"var\">pos</var>."
 msgstr ""
 "これは <code class=\"code\">next-property-change</code> のようなものですが、"
 "前方ではなく <var class=\"var\">pos</var> から遡ってスキャンします。値が "
@@ -360771,14 +361041,23 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Property-Search.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "The function scans text for a change in the <var class=\"var\">prop</var> "
+#| "property, then returns the position of the change.  The scan goes forward "
+#| "from position <var class=\"var\">pos</var> in the string or buffer <var "
+#| "class=\"var\">object</var>.  In other words, this function returns the "
+#| "position of the first character beyond <var class=\"var\">pos</var> whose "
+#| "<var class=\"var\">prop</var> property differs from that of the character "
+#| "just after <var class=\"var\">pos</var>."
 msgid ""
-"The function scans text for a change in the <var class=\"var\">prop</var> "
-"property, then returns the position of the change.  The scan goes forward "
-"from position <var class=\"var\">pos</var> in the string or buffer <var "
-"class=\"var\">object</var>.  In other words, this function returns the "
-"position of the first character beyond <var class=\"var\">pos</var> whose "
-"<var class=\"var\">prop</var> property differs from that of the character "
-"just after <var class=\"var\">pos</var>."
+"The function looks for a change in the <var class=\"var\">prop</var> "
+"property, then returns the position of the change.  It examines text "
+"properties at or after position <var class=\"var\">pos</var> in the string "
+"or buffer <var class=\"var\">object</var>.  In other words, this function "
+"returns the position of the first character beyond <var class=\"var\">pos</"
+"var> whose <var class=\"var\">prop</var> property differs from that of the "
+"character just after <var class=\"var\">pos</var>."
 msgstr ""
 "この関数は、テキスト内で <var class=\"var\">prop</var> プロパティの変化をス"
 "キャンし、その変化の位置を返します。スキャンは、文字列内の位置 <var "
@@ -360791,9 +361070,16 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Property-Search.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "If <var class=\"var\">limit</var> is non-<code class=\"code\">nil</code>, "
+#| "then the scan ends at position <var class=\"var\">limit</var>.  If there "
+#| "is no property change before that point, <code class=\"code\">next-single-"
+#| "property-change</code> returns <var class=\"var\">limit</var>."
 msgid ""
 "If <var class=\"var\">limit</var> is non-<code class=\"code\">nil</code>, "
-"then the scan ends at position <var class=\"var\">limit</var>.  If there is "
+"then the function doesn&rsquo;t examine changes in <var class=\"var\">prop</"
+"var> property before position <var class=\"var\">limit</var>.  If there is "
 "no property change before that point, <code class=\"code\">next-single-"
 "property-change</code> returns <var class=\"var\">limit</var>."
 msgstr ""
@@ -360840,13 +361126,21 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Property-Search.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "This is like <code class=\"code\">next-single-property-change</code>, but "
+#| "scans back from <var class=\"var\">pos</var> instead of forward.  If the "
+#| "value is non-<code class=\"code\">nil</code>, it is a position less than "
+#| "or equal to <var class=\"var\">pos</var>; it equals <var "
+#| "class=\"var\">pos</var> only if <var class=\"var\">limit</var> equals "
+#| "<var class=\"var\">pos</var>."
 msgid ""
 "This is like <code class=\"code\">next-single-property-change</code>, but "
-"scans back from <var class=\"var\">pos</var> instead of forward.  If the "
-"value is non-<code class=\"code\">nil</code>, it is a position less than or "
-"equal to <var class=\"var\">pos</var>; it equals <var class=\"var\">pos</"
-"var> only if <var class=\"var\">limit</var> equals <var class=\"var\">pos</"
-"var>."
+"examines changes in <var class=\"var\">prop</var> property at or before <var "
+"class=\"var\">pos</var> instead of after.  If the value is non-<code "
+"class=\"code\">nil</code>, it is a position less than or equal to <var "
+"class=\"var\">pos</var>; it equals <var class=\"var\">pos</var> only if <var "
+"class=\"var\">limit</var> equals <var class=\"var\">pos</var>."
 msgstr ""
 "これは <code class=\"code\">next-single-property-change</code> のようなもので"
 "すが、前方ではなく <var class=\"var\">pos</var> から遡ってスキャンします。値"
@@ -360909,10 +361203,16 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Property-Search.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "This is like <code class=\"code\">next-char-property-change</code>, but "
+#| "scans back from <var class=\"var\">pos</var> instead of forward, and "
+#| "returns the minimum buffer position if no change is found."
 msgid ""
-"This is like <code class=\"code\">next-char-property-change</code>, but "
-"scans back from <var class=\"var\">pos</var> instead of forward, and returns "
-"the minimum buffer position if no change is found."
+"This is like <code class=\"code\">next-char-property-change</code>, but it "
+"examines overlay and text properties at or before <var class=\"var\">pos</"
+"var> instead of after it, and returns the minimum buffer position if no "
+"change is found."
 msgstr ""
 "これは <code class=\"code\">next-char-property-change</code> と同様ですが、前"
 "方ではなく <var class=\"var\">pos</var> から遡ってスキャンし、変更が見つから"
@@ -360975,11 +361275,17 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Property-Search.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "This is like <code class=\"code\">next-single-char-property-change</"
+#| "code>, but scans back from <var class=\"var\">pos</var> instead of "
+#| "forward, and returns the minimum valid position in <var "
+#| "class=\"var\">object</var> if no change is found."
 msgid ""
 "This is like <code class=\"code\">next-single-char-property-change</code>, "
-"but scans back from <var class=\"var\">pos</var> instead of forward, and "
-"returns the minimum valid position in <var class=\"var\">object</var> if no "
-"change is found."
+"but examines overlay and text properties at or before <var "
+"class=\"var\">pos</var> instead of after it, and returns the minimum valid "
+"position in <var class=\"var\">object</var> if no change is found."
 msgstr ""
 "これは <code class=\"code\">next-single-char-property-change</code> と同様で"
 "すが、前方ではなく <var class=\"var\">pos</var> から遡ってスキャンし、変更が"
@@ -361060,6 +361366,30 @@ msgstr ""
 "置を返します。それ以外の場合は、<code class=\"code\">nil</code> を返します。"
 
 # Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><p>
+#: build/html/elisp/Property-Search.html
+#, fuzzy
+#| msgid ""
+#| "This function is modeled after <code class=\"code\">search-forward</code> "
+#| "(see <a class=\"pxref\" href=\"String-Search.html\">Searching for "
+#| "Strings</a>) and friends, in that it moves point, but it also returns a "
+#| "structure that describes the match instead of returning it in <code "
+#| "class=\"code\">match-beginning</code> and friends."
+msgid ""
+"The following two functions are different from the ones described above, in "
+"that they are modeled after <code class=\"code\">search-forward</code> (see "
+"<a class=\"pxref\" href=\"String-Search.html\">Searching for Strings</a>) "
+"and friends: they do move point, but they also return a structure that "
+"describes the match instead of returning it in <code class=\"code\">match-"
+"beginning</code> and friends."
+msgstr ""
+"この関数は、ポイントを移動させる点では <code class=\"code\">search-forward</"
+"code>（<a class=\"pxref\" href=\"String-Search.html\">文字列の検索</a> を参"
+"照）およびその関連関数を踏襲していますが、<code class=\"code\">match-"
+"beginning</code> およびその関連関数のようにマッチ結果を返すのではなく、マッチ"
+"内容を記述する構造体を返します。"
+
+# Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dt>
 #: build/html/elisp/Property-Search.html build/html/mono/elisp.html
 msgid ""
@@ -361086,22 +361416,6 @@ msgstr ""
 "<var class=\"var\">predicate</var> に従い、プロパティ <var "
 "class=\"var\">prop</var> が <var class=\"var\">value</var>（デフォルトは "
 "<code class=\"code\">nil</code>）に一致する次のテキスト領域を検索します。"
-
-# Machine-translated by PLaMo Translate.
-#. type: Content of: <html><body><div><hr><dl><dd><p>
-#: build/html/elisp/Property-Search.html
-msgid ""
-"This function is modeled after <code class=\"code\">search-forward</code> "
-"(see <a class=\"pxref\" href=\"String-Search.html\">Searching for Strings</"
-"a>) and friends, in that it moves point, but it also returns a structure "
-"that describes the match instead of returning it in <code "
-"class=\"code\">match-beginning</code> and friends."
-msgstr ""
-"この関数は、ポイントを移動させる点では <code class=\"code\">search-forward</"
-"code>（<a class=\"pxref\" href=\"String-Search.html\">文字列の検索</a> を参"
-"照）およびその関連関数を踏襲していますが、<code class=\"code\">match-"
-"beginning</code> およびその関連関数のようにマッチ結果を返すのではなく、マッチ"
-"内容を記述する構造体を返します。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
@@ -361792,7 +362106,14 @@ msgid ""
 "selected one.  The function uses the information stored in the <var "
 "class=\"var\">window</var>&rsquo;s <code class=\"code\">quit-restore</code> "
 "and <code class=\"code\">quit-restore-prev</code> parameters."
-msgstr "この関数は <var class=\"var\">window</var> を終了し、その後、そのウィンドウとバッファに対して追加の処理を行います。オプション引数 <var class=\"var\">window</var> はアクティブなウィンドウである必要があり、デフォルトでは選択中のウィンドウが指定されます。この関数は、<var class=\"var\">window</var> の <code class=\"code\">quit-restore</code> および <code class=\"code\">quit-restore-prev</code> パラメータに格納されている情報を使用します。"
+msgstr ""
+"この関数は <var class=\"var\">window</var> を終了し、その後、そのウィンドウと"
+"バッファに対して追加の処理を行います。オプション引数 <var "
+"class=\"var\">window</var> はアクティブなウィンドウである必要があり、デフォル"
+"トでは選択中のウィンドウが指定されます。この関数は、<var "
+"class=\"var\">window</var> の <code class=\"code\">quit-restore</code> およ"
+"び <code class=\"code\">quit-restore-prev</code> パラメータに格納されている情"
+"報を使用します。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
@@ -361942,7 +362263,11 @@ msgid ""
 "The abnormal hook <code class=\"code\">window-deletable-functions</code> can "
 "be used to control whether the window should be deleted by this function "
 "(see <a class=\"pxref\" href=\"Deleting-Windows.html\">Deleting Windows</a>)."
-msgstr "異常フック <code class=\"code\">window-deletable-functions</code> は、この関数によってウィンドウを削除するかどうかを制御するために使用できます（<a class=\"pxref\" href=\"Deleting-Windows.html\">ウィンドウの削除</a> を参照）。"
+msgstr ""
+"異常フック <code class=\"code\">window-deletable-functions</code> は、この関"
+"数によってウィンドウを削除するかどうかを制御するために使用できます（<a "
+"class=\"pxref\" href=\"Deleting-Windows.html\">ウィンドウの削除</a> を参"
+"照）。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -370144,9 +370469,13 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Regexp-Backslash.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "matches the empty string, but only at point.  (This construct is not "
+#| "defined when matching against a string.)"
 msgid ""
-"matches the empty string, but only at point.  (This construct is not defined "
-"when matching against a string.)"
+"matches the empty string, but only at point.  (When matching against a "
+"string, it matches at the position of the beginning of the search.)"
 msgstr ""
 "空文字列にマッチしますが、一点のみです。（文字列との照合において、この構文は"
 "定義されていません。）"
@@ -370800,12 +371129,19 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Regexp-Functions.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "This function returns an efficient regular expression that will match any "
+#| "of the strings in the list <var class=\"var\">strings</var>.  This is "
+#| "useful when you need to make matching or searching as fast as "
+#| "possible&mdash;for example, for Font Lock mode<a class=\"footnote\" "
+#| "id=\"DOCF31\" href=\"#FOOT31\"><sup>31</sup></a>."
 msgid ""
 "This function returns an efficient regular expression that will match any of "
 "the strings in the list <var class=\"var\">strings</var>.  This is useful "
 "when you need to make matching or searching as fast as possible&mdash;for "
-"example, for Font Lock mode<a class=\"footnote\" id=\"DOCF31\" "
-"href=\"#FOOT31\"><sup>31</sup></a>."
+"example, for Font Lock mode<a class=\"footnote\" id=\"DOCF32\" "
+"href=\"#FOOT32\"><sup>32</sup></a>."
 msgstr ""
 "この関数は、リスト <var class=\"var\">strings</var> に含まれるいずれかの文字"
 "列にマッチする効率的な正規表現を返します。これは、マッチングや検索を可能な限"
@@ -371042,8 +371378,8 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><h5>
 #: build/html/elisp/Regexp-Functions.html build/html/mono/elisp.html
-msgid "<a id=\"FOOT31\" href=\"#DOCF31\">(31)</a>"
-msgstr "<a id=\"FOOT31\" href=\"#DOCF31\">(31)</a>"
+msgid "<a id=\"FOOT32\" href=\"#DOCF32\">(32)</a>"
+msgstr "<a id=\"FOOT32\" href=\"#DOCF32\">(32)</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -375545,7 +375881,12 @@ msgid ""
 "only for certain user-id and (if the system supports it) group-id values: "
 "namely, those less than or equal to a certain number.  You set this variable "
 "to that number."
-msgstr "この変数が <code class=\"code\">nil</code> 以外の場合、<code class=\"code\">backup-by-copying-when-mismatch</code> と同じ動作を規定しますが、対象となるのは特定の user-id および（システムがサポートしている場合の）group-id の値、すなわちある数値以下の値のみです。この変数に、その数値を設定してください。"
+msgstr ""
+"この変数が <code class=\"code\">nil</code> 以外の場合、<code "
+"class=\"code\">backup-by-copying-when-mismatch</code> と同じ動作を規定します"
+"が、対象となるのは特定の user-id および（システムがサポートしている場合の）"
+"group-id の値、すなわちある数値以下の値のみです。この変数に、その数値を設定し"
+"てください。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
@@ -378434,11 +378775,18 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Resources.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "This variable specifies the instance name that <code class=\"code\">x-get-"
+#| "resource</code> should look up.  The default value is the name Emacs was "
+#| "invoked with, or the value specified with the &lsquo;<samp "
+#| "class=\"samp\">-name</samp>&rsquo; or &lsquo;<samp class=\"samp\">-rn</"
+#| "samp>&rsquo; switches."
 msgid ""
 "This variable specifies the instance name that <code class=\"code\">x-get-"
 "resource</code> should look up.  The default value is the name Emacs was "
 "invoked with, or the value specified with the &lsquo;<samp class=\"samp\">-"
-"name</samp>&rsquo; or &lsquo;<samp class=\"samp\">-rn</samp>&rsquo; switches."
+"name</samp>&rsquo; switch."
 msgstr ""
 "この変数は、<code class=\"code\">x-get-resource</code> が参照すべきインスタン"
 "ス名を指定します。デフォルト値は、Emacs の起動時に指定された名前、または "
@@ -385084,9 +385432,14 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><p>
 #: build/html/elisp/Rx-Notation.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "Here is an <code class=\"code\">rx</code> regexp<a class=\"footnote\" "
+#| "id=\"DOCF30\" href=\"#FOOT30\"><sup>30</sup></a> that matches a block "
+#| "comment in the C programming language:"
 msgid ""
 "Here is an <code class=\"code\">rx</code> regexp<a class=\"footnote\" "
-"id=\"DOCF30\" href=\"#FOOT30\"><sup>30</sup></a> that matches a block "
+"id=\"DOCF31\" href=\"#FOOT31\"><sup>31</sup></a> that matches a block "
 "comment in the C programming language:"
 msgstr ""
 "以下は、C言語のブロックコメントにマッチする<code class=\"code\">rx</code>正規"
@@ -385180,8 +385533,8 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><h5>
 #: build/html/elisp/Rx-Notation.html build/html/mono/elisp.html
-msgid "<a id=\"FOOT30\" href=\"#DOCF30\">(30)</a>"
-msgstr "<a id=\"FOOT30\" href=\"#DOCF30\">(30)</a>"
+msgid "<a id=\"FOOT31\" href=\"#DOCF31\">(31)</a>"
+msgstr "<a id=\"FOOT31\" href=\"#DOCF31\">(31)</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -397153,18 +397506,16 @@ msgstr ""
 "var><a class=\"copiable-link\" href=\"#index-length_003c\"> &para;</a></span>"
 
 # Machine-translated by PLaMo Translate.
-#. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
+#. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
 #: build/html/elisp/Sequence-Functions.html build/html/mono/elisp.html
 msgid ""
-"Return non-<code class=\"code\">nil</code> if <var class=\"var\">sequence</"
-"var> is shorter than <var class=\"var\">length</var>.  This may be more "
-"efficient than computing the length of <var class=\"var\">sequence</var> if "
-"<var class=\"var\">sequence</var> is a long list."
+"<span class=\"category-def\">Function: </span><span><strong class=\"def-"
+"name\">length=</strong> <var class=\"def-var-arguments\">sequence length</"
+"var><a class=\"copiable-link\" href=\"#index-length_003d\"> &para;</a></span>"
 msgstr ""
-"<var class=\"var\">sequence</var> が <var class=\"var\">length</var> より短い"
-"場合は、non-<code class=\"code\">nil</code> を返します。<var "
-"class=\"var\">sequence</var> が長いリストである場合、<var "
-"class=\"var\">sequence</var> の長さを計算するよりも効率的かもしれません。"
+"<span class=\"category-def\">関数: </span><span><strong class=\"def-"
+"name\">length=</strong> <var class=\"def-var-arguments\">sequence length</"
+"var><a class=\"copiable-link\" href=\"#index-length_003d\"> &para;</a></span>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
@@ -397178,37 +397529,25 @@ msgstr ""
 "name\">length&gt;</strong> <var class=\"def-var-arguments\">sequence length</"
 "var><a class=\"copiable-link\" href=\"#index-length_003e\"> &para;</a></span>"
 
-# Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Sequence-Functions.html build/html/mono/elisp.html
 msgid ""
 "Return non-<code class=\"code\">nil</code> if <var class=\"var\">sequence</"
-"var> is longer than <var class=\"var\">length</var>."
+"var> is shorter than, equal in length to, or longer than <var "
+"class=\"var\">length</var>, respectively.  Consider the length of a dotted "
+"list to be its number of conses, and the length of a cyclic list to be "
+"infinite, so that if <var class=\"var\">sequence</var> is a list and <var "
+"class=\"var\">length</var> is a nonnegative integer, taking the list&rsquo;s "
+"<code class=\"code\">cdr</code> <var class=\"var\">length</var> times yields "
+"a cons if and only if <code class=\"code\">(length&gt; <var "
+"class=\"var\">sequence</var> <var class=\"var\">length</var>)</code> is non-"
+"<code class=\"code\">nil</code>.  Unlike comparing <code "
+"class=\"code\">(length <var class=\"var\">sequence</var>)</code> to <var "
+"class=\"var\">length</var>, these functions do not signal an error if <var "
+"class=\"var\">sequence</var> is a dotted or cyclic list, and they are faster "
+"if <var class=\"var\">sequence</var> is a very long list and <var "
+"class=\"var\">length</var> is small."
 msgstr ""
-"<var class=\"var\">sequence</var> が <var class=\"var\">length</var> より長い"
-"場合は、<code class=\"code\">nil</code> 以外を返す。"
-
-# Machine-translated by PLaMo Translate.
-#. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
-#: build/html/elisp/Sequence-Functions.html build/html/mono/elisp.html
-msgid ""
-"<span class=\"category-def\">Function: </span><span><strong class=\"def-"
-"name\">length=</strong> <var class=\"def-var-arguments\">sequence length</"
-"var><a class=\"copiable-link\" href=\"#index-length_003d\"> &para;</a></span>"
-msgstr ""
-"<span class=\"category-def\">関数: </span><span><strong class=\"def-"
-"name\">length=</strong> <var class=\"def-var-arguments\">sequence length</"
-"var><a class=\"copiable-link\" href=\"#index-length_003d\"> &para;</a></span>"
-
-# Machine-translated by PLaMo Translate.
-#. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
-#: build/html/elisp/Sequence-Functions.html build/html/mono/elisp.html
-msgid ""
-"Return non-<code class=\"code\">nil</code> if the length of <var "
-"class=\"var\">sequence</var> is equal to <var class=\"var\">length</var>."
-msgstr ""
-"<var class=\"var\">sequence</var>の長さが<var class=\"var\">length</var>と等"
-"しい場合は、non-<code class=\"code\">nil</code>を返す。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
@@ -406818,7 +407157,12 @@ msgid ""
 "different sorts of errors.  See <a class=\"xref\" href=\"Error-"
 "Symbols.html\">Error Symbols and Condition Names</a>, for a description of "
 "error symbols, error conditions and condition names."
-msgstr "引数 <var class=\"var\">error-symbol</var> は通常、<em class=\"dfn\">エラーシンボル</em>&mdash;<code class=\"code\">define-error</code> で定義されるシンボルです。これは Emacs Lisp がさまざまな種類のエラーを分類する方法です。エラーシンボル、エラー条件、および条件名の説明については、<a class=\"xref\" href=\"Error-Symbols.html\">エラーシンボルと条件名</a> を参照してください。"
+msgstr ""
+"引数 <var class=\"var\">error-symbol</var> は通常、<em class=\"dfn\">エラーシ"
+"ンボル</em>&mdash;<code class=\"code\">define-error</code> で定義されるシンボ"
+"ルです。これは Emacs Lisp がさまざまな種類のエラーを分類する方法です。エラー"
+"シンボル、エラー条件、および条件名の説明については、<a class=\"xref\" "
+"href=\"Error-Symbols.html\">エラーシンボルと条件名</a> を参照してください。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><dl><dd><p>
@@ -406830,7 +407174,13 @@ msgid ""
 "form is only valid inside a <code class=\"code\">condition-case</code> "
 "handler; see <a class=\"pxref\" href=\"Handling-Errors.html\">Writing Code "
 "to Handle Errors</a>."
-msgstr "エラー記号の代わりに、<var class=\"var\">error-symbol</var> は <em class=\"dfn\">エラー記述子</em> となることもあります。その場合、<var class=\"var\">data</var> は <code class=\"code\">nil</code> でなければなりません。この形式は <code class=\"code\">condition-case</code> ハンドラ内でのみ有効です。<a class=\"pxref\" href=\"Handling-Errors.html\">エラー処理用のコードの書き方</a> を参照してください。"
+msgstr ""
+"エラー記号の代わりに、<var class=\"var\">error-symbol</var> は <em "
+"class=\"dfn\">エラー記述子</em> となることもあります。その場合、<var "
+"class=\"var\">data</var> は <code class=\"code\">nil</code> でなければなりま"
+"せん。この形式は <code class=\"code\">condition-case</code> ハンドラ内でのみ"
+"有効です。<a class=\"pxref\" href=\"Handling-Errors.html\">エラー処理用のコー"
+"ドの書き方</a> を参照してください。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><hr><div><dl><dd><p>
@@ -415165,9 +415515,13 @@ msgstr "&lsquo;<samp class=\"samp\">##</samp>&rsquo;"
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><dl><dd><p>
 #: build/html/elisp/Special-Read-Syntax.html
+#, fuzzy
+#| msgid ""
+#| "The printed representation of an interned symbol whose name is an empty "
+#| "string (see <a class=\"pxref\" href=\"Symbol-Type.html\">Symbol Type</a>)."
 msgid ""
-"The printed representation of an interned symbol whose name is an empty "
-"string (see <a class=\"pxref\" href=\"Symbol-Type.html\">Symbol Type</a>)."
+"The interned symbol whose name is an empty string (see <a class=\"pxref\" "
+"href=\"Symbol-Type.html\">Symbol Type</a>)."
 msgstr ""
 "名前が空文字列である内部化されたシンボルの印刷表現（<a class=\"pxref\" "
 "href=\"Symbol-Type.html\">シンボル型</a>を参照）。"
@@ -415197,30 +415551,62 @@ msgstr "&lsquo;<samp class=\"samp\">#:</samp>&rsquo;"
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><dl><dd><p>
 #: build/html/elisp/Special-Read-Syntax.html
+#, fuzzy
+#| msgid ""
+#| "The printed representation of an interned symbol whose name is an empty "
+#| "string (see <a class=\"pxref\" href=\"Symbol-Type.html\">Symbol Type</a>)."
 msgid ""
-"The printed representation of an uninterned symbol whose name is <var "
-"class=\"var\">foo</var> is &lsquo;<samp class=\"samp\">#:<var "
-"class=\"var\">foo</var></samp>&rsquo; (see <a class=\"pxref\" href=\"Symbol-"
-"Type.html\">Symbol Type</a>)."
+"&lsquo;<samp class=\"samp\">#:<var class=\"var\">foo</var></samp>&rsquo; is "
+"an uninterned symbol whose name is <var class=\"var\">foo</var> (see <a "
+"class=\"pxref\" href=\"Symbol-Type.html\">Symbol Type</a>)."
 msgstr ""
-"名前が <var class=\"var\">foo</var> である内部化されていないシンボルの印刷表"
-"現は &lsquo;<samp class=\"samp\">#:<var class=\"var\">foo</var></"
-"samp>&rsquo; となります（<a class=\"pxref\" href=\"Symbol-Type.html\">シンボ"
-"ル型</a>を参照）。"
+"名前が空文字列である内部化されたシンボルの印刷表現（<a class=\"pxref\" "
+"href=\"Symbol-Type.html\">シンボル型</a>を参照）。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
 #: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
-msgid "&lsquo;<samp class=\"samp\">#N</samp>&rsquo;"
-msgstr "&lsquo;<samp class=\"samp\">#N</samp>&rsquo;"
+#, fuzzy
+#| msgid "&lsquo;<samp class=\"samp\">##</samp>&rsquo;"
+msgid "&lsquo;<samp class=\"samp\">#_</samp>&rsquo;"
+msgstr "&lsquo;<samp class=\"samp\">##</samp>&rsquo;"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><dl><dd><p>
+#: build/html/elisp/Special-Read-Syntax.html
+#, fuzzy
+#| msgid ""
+#| "The variable is a normal hook (see <a class=\"pxref\" "
+#| "href=\"Hooks.html\">Hooks</a>)."
+msgid ""
+"Read and intern a symbol with shorthand expansion disabled (see <a "
+"class=\"pxref\" href=\"Shorthands.html\">Shorthands</a>)."
+msgstr ""
+"この変数は通常のフックです（<a class=\"pxref\" href=\"Hooks.html\">フック</a>"
+"を参照）。"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
+#: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
+msgid "&lsquo;<samp class=\"samp\">#<var class=\"var\">n</var></samp>&rsquo;"
+msgstr ""
+"&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "When printing circular structures, this construct is used to represent "
+#| "where the structure loops back onto itself, and &lsquo;<samp "
+#| "class=\"samp\">N</samp>&rsquo; is the starting list count:"
 msgid ""
 "When printing circular structures, this construct is used to represent where "
-"the structure loops back onto itself, and &lsquo;<samp class=\"samp\">N</"
-"samp>&rsquo; is the starting list count:"
+"the structure loops back onto itself, and <var class=\"var\">n</var> is the "
+"starting list count:"
 msgstr ""
 "環状構造を出力する際、この構文は構造が自身に戻る箇所を示すために使用され、"
 "&lsquo;<samp class=\"samp\">N</samp>&rsquo;はリストの開始カウントとなります："
@@ -415237,24 +415623,40 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
 #: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
-msgid "&lsquo;<samp class=\"samp\">#N=</samp>&rsquo;"
-msgstr "&lsquo;<samp class=\"samp\">#N=</samp>&rsquo;"
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
+msgid "&lsquo;<samp class=\"samp\">#<var class=\"var\">n</var>=</samp>&rsquo;"
+msgstr ""
+"&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
 #: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
-msgid "&lsquo;<samp class=\"samp\">#N#</samp>&rsquo;"
-msgstr "&lsquo;<samp class=\"samp\">#N#</samp>&rsquo;"
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
+msgid "&lsquo;<samp class=\"samp\">#<var class=\"var\">n</var>#</samp>&rsquo;"
+msgstr ""
+"&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><dl><dd><p>
 #: build/html/elisp/Special-Read-Syntax.html
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">#N=</samp>&rsquo; gives the name to an "
+#| "object, and &lsquo;<samp class=\"samp\">#N#</samp>&rsquo; represents that "
+#| "object, so when reading back the object, they will be the same object "
+#| "instead of copies (see <a class=\"pxref\" href=\"Circular-"
+#| "Objects.html\">Read Syntax for Circular Objects</a>)."
 msgid ""
-"&lsquo;<samp class=\"samp\">#N=</samp>&rsquo; gives the name to an object, "
-"and &lsquo;<samp class=\"samp\">#N#</samp>&rsquo; represents that object, so "
-"when reading back the object, they will be the same object instead of copies "
-"(see <a class=\"pxref\" href=\"Circular-Objects.html\">Read Syntax for "
-"Circular Objects</a>)."
+"&lsquo;<samp class=\"samp\">#<var class=\"var\">n</var>=</samp>&rsquo; gives "
+"the name to an object, and &lsquo;<samp class=\"samp\">#<var "
+"class=\"var\">n</var>#</samp>&rsquo; represents that object, so when reading "
+"back the object, they will be the same object instead of copies (see <a "
+"class=\"pxref\" href=\"Circular-Objects.html\">Read Syntax for Circular "
+"Objects</a>)."
 msgstr ""
 "&lsquo;<samp class=\"samp\">#N=</samp>&rsquo;はオブジェクトに名前を付け、"
 "&lsquo;<samp class=\"samp\">#N#</samp>&rsquo;はそのオブジェクトを表します。そ"
@@ -415265,15 +415667,23 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
 #: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
-msgid "&lsquo;<samp class=\"samp\">#xN</samp>&rsquo;"
-msgstr "&lsquo;<samp class=\"samp\">#xN</samp>&rsquo;"
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
+msgid "&lsquo;<samp class=\"samp\">#x<var class=\"var\">n</var></samp>&rsquo;"
+msgstr ""
+"&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">N</samp>&rsquo; represented as a hexadecimal "
+#| "number (&lsquo;<samp class=\"samp\">#x2a</samp>&rsquo;)."
 msgid ""
-"&lsquo;<samp class=\"samp\">N</samp>&rsquo; represented as a hexadecimal "
-"number (&lsquo;<samp class=\"samp\">#x2a</samp>&rsquo;)."
+"Read <var class=\"var\">n</var> as a number represented in hexadecimal "
+"(&lsquo;<samp class=\"samp\">#x2a</samp>&rsquo;)."
 msgstr ""
 "&lsquo;<samp class=\"samp\">N</samp>&rsquo;を16進数で表したもの（&lsquo;"
 "<samp class=\"samp\">#x2a</samp>&rsquo;）。"
@@ -415281,15 +415691,23 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
 #: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
-msgid "&lsquo;<samp class=\"samp\">#oN</samp>&rsquo;"
-msgstr "&lsquo;<samp class=\"samp\">#oN</samp>&rsquo;"
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
+msgid "&lsquo;<samp class=\"samp\">#o<var class=\"var\">n</var></samp>&rsquo;"
+msgstr ""
+"&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">N</samp>&rsquo; represented as an octal "
+#| "number (&lsquo;<samp class=\"samp\">#o52</samp>&rsquo;)."
 msgid ""
-"&lsquo;<samp class=\"samp\">N</samp>&rsquo; represented as an octal number "
-"(&lsquo;<samp class=\"samp\">#o52</samp>&rsquo;)."
+"Read <var class=\"var\">n</var> as a number represented in octal (&lsquo;"
+"<samp class=\"samp\">#o52</samp>&rsquo;)."
 msgstr ""
 "&lsquo;<samp class=\"samp\">N</samp>&rsquo;を8進数（&lsquo;<samp "
 "class=\"samp\">#o52</samp>&rsquo;）で表現したもの。"
@@ -415297,18 +415715,54 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
 #: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
-msgid "&lsquo;<samp class=\"samp\">#bN</samp>&rsquo;"
-msgstr "&lsquo;<samp class=\"samp\">#bN</samp>&rsquo;"
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
+msgid "&lsquo;<samp class=\"samp\">#b<var class=\"var\">n</var></samp>&rsquo;"
+msgstr ""
+"&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">N</samp>&rsquo; represented as a binary "
+#| "number (&lsquo;<samp class=\"samp\">#b101010</samp>&rsquo;)."
 msgid ""
-"&lsquo;<samp class=\"samp\">N</samp>&rsquo; represented as a binary number "
-"(&lsquo;<samp class=\"samp\">#b101010</samp>&rsquo;)."
+"Read <var class=\"var\">n</var> as a number represented in binary (&lsquo;"
+"<samp class=\"samp\">#b101010</samp>&rsquo;)."
 msgstr ""
 "&lsquo;<samp class=\"samp\">N</samp>&rsquo;を2進数（&lsquo;<samp "
 "class=\"samp\">#b101010</samp>&rsquo;）で表現したもの。"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
+#: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>,<var "
+#| "class=\"var\">n</var>\\}</samp>&rsquo;"
+msgid ""
+"&lsquo;<samp class=\"samp\">#<var class=\"var\">radix</var>r<var "
+"class=\"var\">n</var></samp>&rsquo;"
+msgstr ""
+"&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>,<var "
+"class=\"var\">n</var>\\}</samp>&rsquo;"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
+#: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">N</samp>&rsquo; represented as a hexadecimal "
+#| "number (&lsquo;<samp class=\"samp\">#x2a</samp>&rsquo;)."
+msgid ""
+"Read <var class=\"var\">n</var> as a number represented in base <var "
+"class=\"var\">radix</var> (&lsquo;<samp class=\"samp\">#24r1i</samp>&rsquo;)."
+msgstr ""
+"&lsquo;<samp class=\"samp\">N</samp>&rsquo;を16進数で表したもの（&lsquo;"
+"<samp class=\"samp\">#x2a</samp>&rsquo;）。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
@@ -415345,6 +415799,57 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
 #: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid "&lsquo;<samp class=\"samp\">#(&hellip;)</samp>&rsquo;"
+msgid "&lsquo;<samp class=\"samp\">#[&hellip;]</samp>&rsquo;"
+msgstr "&lsquo;<samp class=\"samp\">#(&hellip;)</samp>&rsquo;"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><dl><dd><p>
+#: build/html/elisp/Special-Read-Syntax.html
+#, fuzzy
+#| msgid ""
+#| "Skip the next &lsquo;<samp class=\"samp\">N</samp>&rsquo; characters (see "
+#| "<a class=\"pxref\" href=\"Comments.html\">Comments</a>).  This is used in "
+#| "byte-compiled files, and is not meant to be used in Emacs Lisp source "
+#| "files."
+msgid ""
+"A closure (see <a class=\"pxref\" href=\"Closure-Type.html\">Closure "
+"Function Type</a>). This is used in byte-compiled files, and is not meant to "
+"be used in Emacs Lisp source files."
+msgstr ""
+"次の &lsquo;<samp class=\"samp\">N</samp>&rsquo; 文字をスキップします（<a "
+"class=\"pxref\" href=\"Comments.html\">コメント</a>を参照）。これはバイトコン"
+"パイル済みファイルで使用されるものであり、Emacs Lisp ソースファイルでの使用は"
+"想定されていません。"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
+#: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
+msgid ""
+"&lsquo;<samp class=\"samp\">#&amp;<var class=\"var\">n</var>&quot;&quot;</"
+"samp>&rsquo;"
+msgstr ""
+"&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><dl><dd><p>
+#: build/html/elisp/Special-Read-Syntax.html
+#, fuzzy
+#| msgid ""
+#| "See <a class=\"xref\" href=\"Bool_002dVectors.html\">bool-vector-p</a>."
+msgid ""
+"A bool vector of length <var class=\"var\">n</var> (see <a class=\"pxref\" "
+"href=\"Bool_002dVector-Type.html\">Bool-Vector Type</a>)."
+msgstr ""
+"<a class=\"xref\" href=\"Bool_002dVectors.html\">bool-vector-p</a>を参照。"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
+#: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
 msgid "&lsquo;<samp class=\"samp\">#s(hash-table &hellip;)</samp>&rsquo;"
 msgstr "&lsquo;<samp class=\"samp\">#s(hash-table &hellip;)</samp>&rsquo;"
 
@@ -415357,6 +415862,23 @@ msgid ""
 msgstr ""
 "ハッシュテーブル（<a class=\"pxref\" href=\"Hash-Table-Type.html\">ハッシュ"
 "テーブル型</a>を参照）。"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
+#: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid "&lsquo;<samp class=\"samp\">#(&hellip;)</samp>&rsquo;"
+msgid "&lsquo;<samp class=\"samp\">#s(&hellip;)</samp>&rsquo;"
+msgstr "&lsquo;<samp class=\"samp\">#(&hellip;)</samp>&rsquo;"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><dl><dd><p>
+#: build/html/elisp/Special-Read-Syntax.html
+#, fuzzy
+#| msgid "See <a class=\"xref\" href=\"Record-Type.html\">recordp</a>."
+msgid ""
+"A record (see <a class=\"pxref\" href=\"Record-Type.html\">Record Type</a>)."
+msgstr "<a class=\"xref\" href=\"Record-Type.html\">recordp</a>を参照。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
@@ -415396,16 +415918,26 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dt>
 #: build/html/elisp/Special-Read-Syntax.html build/html/mono/elisp.html
-msgid "&lsquo;<samp class=\"samp\">#@N</samp>&rsquo;"
-msgstr "&lsquo;<samp class=\"samp\">#@N</samp>&rsquo;"
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
+msgid "&lsquo;<samp class=\"samp\">#@<var class=\"var\">n</var></samp>&rsquo;"
+msgstr ""
+"&lsquo;<samp class=\"samp\">\\{<var class=\"var\">m</var>\\}</samp>&rsquo;"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><dl><dd><p>
 #: build/html/elisp/Special-Read-Syntax.html
+#, fuzzy
+#| msgid ""
+#| "Skip the next &lsquo;<samp class=\"samp\">N</samp>&rsquo; characters (see "
+#| "<a class=\"pxref\" href=\"Comments.html\">Comments</a>).  This is used in "
+#| "byte-compiled files, and is not meant to be used in Emacs Lisp source "
+#| "files."
 msgid ""
-"Skip the next &lsquo;<samp class=\"samp\">N</samp>&rsquo; characters (see <a "
-"class=\"pxref\" href=\"Comments.html\">Comments</a>).  This is used in byte-"
-"compiled files, and is not meant to be used in Emacs Lisp source files."
+"Skip the next <var class=\"var\">n</var> characters (see <a class=\"pxref\" "
+"href=\"Comments.html\">Comments</a>).  This is used in byte-compiled files, "
+"and is not meant to be used in Emacs Lisp source files."
 msgstr ""
 "次の &lsquo;<samp class=\"samp\">N</samp>&rsquo; 文字をスキップします（<a "
 "class=\"pxref\" href=\"Comments.html\">コメント</a>を参照）。これはバイトコン"
@@ -431552,10 +432084,19 @@ msgstr "<a class=\"index-entry-id\" id=\"index-synchronous-subprocess\"></a>"
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
 #: build/html/elisp/Synchronous-Processes.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "After a <em class=\"dfn\">synchronous process</em> is created, Emacs "
+#| "waits for the process to terminate before continuing.  Starting Dired on "
+#| "GNU or Unix<a class=\"footnote\" id=\"DOCF32\" href=\"#FOOT32\"><sup>32</"
+#| "sup></a> is an example of this: it runs <code class=\"code\">ls</code> in "
+#| "a synchronous process, then modifies the output slightly.  Because the "
+#| "process is synchronous, the entire directory listing arrives in the "
+#| "buffer before Emacs tries to do anything with it."
 msgid ""
 "After a <em class=\"dfn\">synchronous process</em> is created, Emacs waits "
 "for the process to terminate before continuing.  Starting Dired on GNU or "
-"Unix<a class=\"footnote\" id=\"DOCF32\" href=\"#FOOT32\"><sup>32</sup></a> "
+"Unix<a class=\"footnote\" id=\"DOCF33\" href=\"#FOOT33\"><sup>33</sup></a> "
 "is an example of this: it runs <code class=\"code\">ls</code> in a "
 "synchronous process, then modifies the output slightly.  Because the process "
 "is synchronous, the entire directory listing arrives in the buffer before "
@@ -432553,8 +433094,8 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><h5>
 #: build/html/elisp/Synchronous-Processes.html build/html/mono/elisp.html
-msgid "<a id=\"FOOT32\" href=\"#DOCF32\">(32)</a>"
-msgstr "<a id=\"FOOT32\" href=\"#DOCF32\">(32)</a>"
+msgid "<a id=\"FOOT33\" href=\"#DOCF33\">(33)</a>"
+msgstr "<a id=\"FOOT33\" href=\"#DOCF33\">(33)</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -444949,14 +445490,27 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
 #: build/html/elisp/Text-Properties.html
+#, fuzzy
+#| msgid ""
+#| "Each property has a name and a value.  Both of these can be any Lisp "
+#| "object, but the name is normally a symbol.  Typically each property name "
+#| "symbol is used for a particular purpose; for instance, the text property "
+#| "<code class=\"code\">face</code> specifies the faces for displaying the "
+#| "character (see <a class=\"pxref\" href=\"Special-"
+#| "Properties.html\">Properties with Special Meanings</a>).  The usual way "
+#| "to access the property list is to specify a name and ask what value "
+#| "corresponds to it."
 msgid ""
-"Each property has a name and a value.  Both of these can be any Lisp object, "
-"but the name is normally a symbol.  Typically each property name symbol is "
-"used for a particular purpose; for instance, the text property <code "
-"class=\"code\">face</code> specifies the faces for displaying the character "
-"(see <a class=\"pxref\" href=\"Special-Properties.html\">Properties with "
-"Special Meanings</a>).  The usual way to access the property list is to "
-"specify a name and ask what value corresponds to it."
+"Each property has a <em class=\"dfn\">name</em>, which identifies it<a "
+"class=\"footnote\" id=\"DOCF27\" href=\"#FOOT27\"><sup>27</sup></a>, and a "
+"value.  Both of these can be any Lisp object, but the name is normally a "
+"symbol.  Typically each symbol that identifies a property is used for a "
+"particular purpose; for instance, the text property <code "
+"class=\"code\">face</code> specifies the typefaces for displaying the "
+"character (see <a class=\"pxref\" href=\"Special-"
+"Properties.html\">Properties with Special Meanings</a>).  The usual way to "
+"access the property list is to specify a name and ask what value corresponds "
+"to it."
 msgstr ""
 "各プロパティには名前と値があります。どちらも任意のLispオブジェクトで構いませ"
 "んが、名前は通常シンボルです。一般的に、各プロパティ名のシンボルは特定の目的"
@@ -445093,6 +445647,20 @@ msgid ""
 "<a href=\"Not-Intervals.html\">Why Text Properties are not Intervals</a>"
 msgstr ""
 "<a href=\"Not-Intervals.html\">テキストプロパティが区間ではない理由</a>"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><h5>
+#: build/html/elisp/Text-Properties.html build/html/mono/elisp.html
+msgid "<a id=\"FOOT27\" href=\"#DOCF27\">(27)</a>"
+msgstr "<a id=\"FOOT27\" href=\"#DOCF27\">(27)</a>"
+
+#. type: Content of: <html><body><div><hr><p>
+#: build/html/elisp/Text-Properties.html build/html/mono/elisp.html
+msgid ""
+"We call it a &ldquo;name&rdquo;, but it is actually the identifier of the "
+"property, since &ldquo;name&rdquo; in many cases implies a string or a "
+"symbol."
+msgstr ""
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><hr><p>
@@ -445619,13 +446187,24 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
 #: build/html/elisp/Text-Representations.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "To conserve memory, Emacs does not hold fixed-length 22-bit numbers that "
+#| "are codepoints of text characters within buffers and strings.  Rather, "
+#| "Emacs uses a variable-length internal representation of characters, that "
+#| "stores each character as a sequence of 1 to 5 8-bit bytes, depending on "
+#| "the magnitude of its codepoint<a class=\"footnote\" id=\"DOCF28\" "
+#| "href=\"#FOOT28\"><sup>28</sup></a>.  For example, any <abbr "
+#| "class=\"acronym\">ASCII</abbr> character takes up only 1 byte, a Latin-1 "
+#| "character takes up 2 bytes, etc.  We call this representation of text <em "
+#| "class=\"dfn\">multibyte</em>."
 msgid ""
 "To conserve memory, Emacs does not hold fixed-length 22-bit numbers that are "
 "codepoints of text characters within buffers and strings.  Rather, Emacs "
 "uses a variable-length internal representation of characters, that stores "
 "each character as a sequence of 1 to 5 8-bit bytes, depending on the "
-"magnitude of its codepoint<a class=\"footnote\" id=\"DOCF28\" "
-"href=\"#FOOT28\"><sup>28</sup></a>.  For example, any <abbr "
+"magnitude of its codepoint<a class=\"footnote\" id=\"DOCF29\" "
+"href=\"#FOOT29\"><sup>29</sup></a>.  For example, any <abbr "
 "class=\"acronym\">ASCII</abbr> character takes up only 1 byte, a Latin-1 "
 "character takes up 2 bytes, etc.  We call this representation of text <em "
 "class=\"dfn\">multibyte</em>."
@@ -446045,8 +446624,8 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><h5>
 #: build/html/elisp/Text-Representations.html build/html/mono/elisp.html
-msgid "<a id=\"FOOT28\" href=\"#DOCF28\">(28)</a>"
-msgstr "<a id=\"FOOT28\" href=\"#DOCF28\">(28)</a>"
+msgid "<a id=\"FOOT29\" href=\"#DOCF29\">(29)</a>"
+msgstr "<a id=\"FOOT29\" href=\"#DOCF29\">(29)</a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
@@ -446176,14 +446755,19 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><p>
 #: build/html/elisp/Text-Terminal-Colors.html
+#, fuzzy
+#| msgid ""
+#| "These functions accept a display (either a frame or the name of a "
+#| "terminal) as an optional argument.  We hope in the future to make Emacs "
+#| "support different colors on different text terminals; then this argument "
+#| "will specify which terminal to operate on (the default being the selected "
+#| "frame&rsquo;s terminal; see <a class=\"pxref\" href=\"Input-"
+#| "Focus.html\">Input Focus</a>).  At present, though, the <var "
+#| "class=\"var\">frame</var> argument has no effect."
 msgid ""
 "These functions accept a display (either a frame or the name of a terminal) "
-"as an optional argument.  We hope in the future to make Emacs support "
-"different colors on different text terminals; then this argument will "
-"specify which terminal to operate on (the default being the selected "
-"frame&rsquo;s terminal; see <a class=\"pxref\" href=\"Input-"
-"Focus.html\">Input Focus</a>).  At present, though, the <var "
-"class=\"var\">frame</var> argument has no effect."
+"as an optional argument.  The default is the selected frame&rsquo;s terminal "
+"(see <a class=\"pxref\" href=\"Input-Focus.html\">Input Focus</a>)."
 msgstr ""
 "これらの関数は、オプション引数としてディスプレイ（フレームまたはターミナル"
 "名）を受け取ります。将来的には、Emacsが異なるテキストターミナルでそれぞれ異な"
@@ -446210,9 +446794,14 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Text-Terminal-Colors.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "This function associates the color name <var class=\"var\">name</var> "
+#| "with color number <var class=\"var\">number</var> on the terminal."
 msgid ""
 "This function associates the color name <var class=\"var\">name</var> with "
-"color number <var class=\"var\">number</var> on the terminal."
+"color number <var class=\"var\">number</var> on <var class=\"var\">frame</"
+"var>&rsquo;s terminal, defaulting to the selected frame&rsquo;s terminal."
 msgstr ""
 "この関数は、端末上で色名 <var class=\"var\">name</var> を色番号 <var "
 "class=\"var\">number</var> に関連付けます。"
@@ -446250,7 +446839,12 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Text-Terminal-Colors.html build/html/mono/elisp.html
-msgid "This function clears the table of defined colors for a text terminal."
+#, fuzzy
+#| msgid ""
+#| "This function clears the table of defined colors for a text terminal."
+msgid ""
+"This function clears the table of defined colors for a text terminal, "
+"defaulting to the selected frame&rsquo;s terminal."
 msgstr "この関数は、テキスト端末で定義済みの色のテーブルをクリアします。"
 
 # Machine-translated by PLaMo Translate.
@@ -446270,9 +446864,14 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/elisp/Text-Terminal-Colors.html build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "This function returns an alist recording the known colors supported by a "
+#| "text terminal."
 msgid ""
-"This function returns an alist recording the known colors supported by a "
-"text terminal."
+"This function returns an alist recording the known colors supported by <var "
+"class=\"var\">frame</var>&rsquo;s text terminal, defaulting to the selected "
+"frame&rsquo;s terminal."
 msgstr ""
 "この関数は、テキスト端末がサポートする既知の色を記録したalistを返します。"
 
@@ -520081,9 +520680,13 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "The printed representation of an interned symbol whose name is an empty "
+#| "string (see <a class=\"pxref\" href=\"#Symbol-Type\">Symbol Type</a>)."
 msgid ""
-"The printed representation of an interned symbol whose name is an empty "
-"string (see <a class=\"pxref\" href=\"#Symbol-Type\">Symbol Type</a>)."
+"The interned symbol whose name is an empty string (see <a class=\"pxref\" "
+"href=\"#Symbol-Type\">Symbol Type</a>)."
 msgstr ""
 "名前が空文字列であるインターニング済みシンボルの印刷表現（<a class=\"pxref\" "
 "href=\"#Symbol-Type\">シンボル型</a>を参照）。"
@@ -520101,26 +520704,49 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "The printed representation of an interned symbol whose name is an empty "
+#| "string (see <a class=\"pxref\" href=\"#Symbol-Type\">Symbol Type</a>)."
 msgid ""
-"The printed representation of an uninterned symbol whose name is <var "
-"class=\"var\">foo</var> is &lsquo;<samp class=\"samp\">#:<var "
-"class=\"var\">foo</var></samp>&rsquo; (see <a class=\"pxref\" href=\"#Symbol-"
-"Type\">Symbol Type</a>)."
+"&lsquo;<samp class=\"samp\">#:<var class=\"var\">foo</var></samp>&rsquo; is "
+"an uninterned symbol whose name is <var class=\"var\">foo</var> (see <a "
+"class=\"pxref\" href=\"#Symbol-Type\">Symbol Type</a>)."
 msgstr ""
-"名前が <var class=\"var\">foo</var> である内部化されていないシンボルの印刷表"
-"現は &lsquo;<samp class=\"samp\">#:<var class=\"var\">foo</var></"
-"samp>&rsquo; となります（<a class=\"pxref\" href=\"#Symbol-Type\">シンボル型"
-"</a>を参照）。"
+"名前が空文字列であるインターニング済みシンボルの印刷表現（<a class=\"pxref\" "
+"href=\"#Symbol-Type\">シンボル型</a>を参照）。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "The variable is a normal hook (see <a class=\"pxref\" "
+#| "href=\"#Hooks\">Hooks</a>)."
 msgid ""
-"&lsquo;<samp class=\"samp\">#N=</samp>&rsquo; gives the name to an object, "
-"and &lsquo;<samp class=\"samp\">#N#</samp>&rsquo; represents that object, so "
-"when reading back the object, they will be the same object instead of copies "
-"(see <a class=\"pxref\" href=\"#Circular-Objects\">Read Syntax for Circular "
-"Objects</a>)."
+"Read and intern a symbol with shorthand expansion disabled (see <a "
+"class=\"pxref\" href=\"#Shorthands\">Shorthands</a>)."
+msgstr ""
+"この変数は通常のフックです（<a class=\"pxref\" href=\"#Hooks\">フック</a>を参"
+"照）。"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
+#: build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "&lsquo;<samp class=\"samp\">#N=</samp>&rsquo; gives the name to an "
+#| "object, and &lsquo;<samp class=\"samp\">#N#</samp>&rsquo; represents that "
+#| "object, so when reading back the object, they will be the same object "
+#| "instead of copies (see <a class=\"pxref\" href=\"#Circular-Objects\">Read "
+#| "Syntax for Circular Objects</a>)."
+msgid ""
+"&lsquo;<samp class=\"samp\">#<var class=\"var\">n</var>=</samp>&rsquo; gives "
+"the name to an object, and &lsquo;<samp class=\"samp\">#<var "
+"class=\"var\">n</var>#</samp>&rsquo; represents that object, so when reading "
+"back the object, they will be the same object instead of copies (see <a "
+"class=\"pxref\" href=\"#Circular-Objects\">Read Syntax for Circular Objects</"
+"a>)."
 msgstr ""
 "&lsquo;<samp class=\"samp\">#N=</samp>&rsquo;はオブジェクトに名前を付け、"
 "&lsquo;<samp class=\"samp\">#N#</samp>&rsquo;はそのオブジェクトを表します。そ"
@@ -520151,12 +520777,50 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "Skip the next &lsquo;<samp class=\"samp\">N</samp>&rsquo; characters (see "
+#| "<a class=\"pxref\" href=\"#Comments\">Comments</a>).  This is used in "
+#| "byte-compiled files, and is not meant to be used in Emacs Lisp source "
+#| "files."
+msgid ""
+"A closure (see <a class=\"pxref\" href=\"#Closure-Type\">Closure Function "
+"Type</a>). This is used in byte-compiled files, and is not meant to be used "
+"in Emacs Lisp source files."
+msgstr ""
+"次の &lsquo;<samp class=\"samp\">N</samp>&rsquo; 文字をスキップします（<a "
+"class=\"pxref\" href=\"#Comments\">コメント</a>を参照）。これはバイトコンパイ"
+"ル済みファイルで使用されるものであり、Emacs Lispソースファイルでの使用は想定"
+"されていません。"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
+#: build/html/mono/elisp.html
+#, fuzzy
+#| msgid "See <a class=\"xref\" href=\"#Bool_002dVectors\">bool-vector-p</a>."
+msgid ""
+"A bool vector of length <var class=\"var\">n</var> (see <a class=\"pxref\" "
+"href=\"#Bool_002dVector-Type\">Bool-Vector Type</a>)."
+msgstr "<a class=\"xref\" href=\"#Bool_002dVectors\">bool-vector-p</a>を参照。"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
+#: build/html/mono/elisp.html
 msgid ""
 "A hash table (see <a class=\"pxref\" href=\"#Hash-Table-Type\">Hash Table "
 "Type</a>)."
 msgstr ""
 "ハッシュテーブル（<a class=\"pxref\" href=\"#Hash-Table-Type\">ハッシュテーブ"
 "ル型</a>を参照）。"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
+#: build/html/mono/elisp.html
+#, fuzzy
+#| msgid "See <a class=\"xref\" href=\"#Record-Type\">recordp</a>."
+msgid ""
+"A record (see <a class=\"pxref\" href=\"#Record-Type\">Record Type</a>)."
+msgstr "<a class=\"xref\" href=\"#Record-Type\">recordp</a>を参照。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
@@ -520183,10 +520847,16 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><p>
 #: build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "Skip the next &lsquo;<samp class=\"samp\">N</samp>&rsquo; characters (see "
+#| "<a class=\"pxref\" href=\"#Comments\">Comments</a>).  This is used in "
+#| "byte-compiled files, and is not meant to be used in Emacs Lisp source "
+#| "files."
 msgid ""
-"Skip the next &lsquo;<samp class=\"samp\">N</samp>&rsquo; characters (see <a "
-"class=\"pxref\" href=\"#Comments\">Comments</a>).  This is used in byte-"
-"compiled files, and is not meant to be used in Emacs Lisp source files."
+"Skip the next <var class=\"var\">n</var> characters (see <a class=\"pxref\" "
+"href=\"#Comments\">Comments</a>).  This is used in byte-compiled files, and "
+"is not meant to be used in Emacs Lisp source files."
 msgstr ""
 "次の &lsquo;<samp class=\"samp\">N</samp>&rsquo; 文字をスキップします（<a "
 "class=\"pxref\" href=\"#Comments\">コメント</a>を参照）。これはバイトコンパイ"
@@ -531632,7 +532302,12 @@ msgid ""
 "different sorts of errors.  See <a class=\"xref\" href=\"#Error-"
 "Symbols\">Error Symbols and Condition Names</a>, for a description of error "
 "symbols, error conditions and condition names."
-msgstr "引数 <var class=\"var\">error-symbol</var> は通常、<em class=\"dfn\">エラーシンボル</em>&mdash;<code class=\"code\">define-error</code> で定義されたシンボルです。これは Emacs Lisp がさまざまな種類のエラーを分類する方法です。エラーシンボル、エラー条件、および条件名の説明については、<a class=\"xref\" href=\"#Error-Symbols\">エラーシンボルと条件名</a> を参照してください。"
+msgstr ""
+"引数 <var class=\"var\">error-symbol</var> は通常、<em class=\"dfn\">エラーシ"
+"ンボル</em>&mdash;<code class=\"code\">define-error</code> で定義されたシンボ"
+"ルです。これは Emacs Lisp がさまざまな種類のエラーを分類する方法です。エラー"
+"シンボル、エラー条件、および条件名の説明については、<a class=\"xref\" "
+"href=\"#Error-Symbols\">エラーシンボルと条件名</a> を参照してください。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><hr><div><dl><dd><p>
@@ -531644,7 +532319,13 @@ msgid ""
 "form is only valid inside a <code class=\"code\">condition-case</code> "
 "handler; see <a class=\"pxref\" href=\"#Handling-Errors\">Writing Code to "
 "Handle Errors</a>."
-msgstr "エラー記号の代わりに、<var class=\"var\">error-symbol</var> は <em class=\"dfn\">エラー記述子</em> となることもあります。その場合、<var class=\"var\">data</var> は <code class=\"code\">nil</code> でなければなりません。この形式は <code class=\"code\">condition-case</code> ハンドラ内でのみ有効です。<a class=\"pxref\" href=\"#Handling-Errors\">エラー処理用のコードの書き方</a> を参照してください。"
+msgstr ""
+"エラー記号の代わりに、<var class=\"var\">error-symbol</var> は <em "
+"class=\"dfn\">エラー記述子</em> となることもあります。その場合、<var "
+"class=\"var\">data</var> は <code class=\"code\">nil</code> でなければなりま"
+"せん。この形式は <code class=\"code\">condition-case</code> ハンドラ内でのみ"
+"有効です。<a class=\"pxref\" href=\"#Handling-Errors\">エラー処理用のコードの"
+"書き方</a> を参照してください。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><hr><div><dl><dd><p>
@@ -541712,6 +542393,33 @@ msgstr ""
 "code> 形式を用いることで、関数単位で制御することも可能です。<a "
 "class=\"pxref\" href=\"#Declare-Form\"><code class=\"code\">declare</code> 形"
 "式</a>を参照してください。"
+
+# Machine-translated by PLaMo Translate.
+#. type: Content of: <html><body><div><hr><div><hr><div><dl><dd><dl><dd><p>
+#: build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "If a daemon was requested, it calls <code class=\"code\">server-start</"
+#| "code>.  (On POSIX systems, if a background daemon was requested, it then "
+#| "detaches from the controlling terminal.)  See <a data-manual=\"emacs\" "
+#| "href=\"https://www.gnu.org/software/emacs/manual/html_mono/"
+#| "emacs.html#Emacs-Server\">Emacs Server</a> in <cite class=\"cite\">The "
+#| "GNU Emacs Manual</cite>."
+msgid ""
+"Emit debugging symbols with the native code.  This allows easier debugging "
+"of the native code with debuggers such as <code class=\"command\">gdb</"
+"code>.  On GNU systems, it also improves the quality of output produced when "
+"Emacs crashes and produces a backtrace.  See <a data-manual=\"emacs\" "
+"href=\"https://www.gnu.org/software/emacs/manual/html_mono/"
+"emacs.html#Crashing\">When Emacs Crashes</a> in <cite class=\"cite\">The GNU "
+"Emacs Manual</cite>."
+msgstr ""
+"デーモンがリクエストされた場合、<code class=\"code\">server-start</code>を呼"
+"び出します。（POSIXシステムでは、バックグラウンドデーモンがリクエストされた場"
+"合、制御端末からデタッチします。）<cite class=\"cite\">The GNU Emacs Manual</"
+"cite>の<a data-manual=\"emacs\" href=\"https://www.gnu.org/software/emacs/"
+"manual/html_mono/emacs.html#Emacs-Server\">Emacs Server</a>を参照してくださ"
+"い。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
@@ -570737,7 +571445,10 @@ msgid ""
 "The abnormal hook <code class=\"code\">window-deletable-functions</code> can "
 "be used to control whether the window should be deleted by this function "
 "(see <a class=\"pxref\" href=\"#Deleting-Windows\">Deleting Windows</a>)."
-msgstr "異常フック <code class=\"code\">window-deletable-functions</code> は、この関数によってウィンドウを削除するかどうかを制御するために使用できます（<a class=\"pxref\" href=\"#Deleting-Windows\">ウィンドウの削除</a> を参照）。"
+msgstr ""
+"異常フック <code class=\"code\">window-deletable-functions</code> は、この関"
+"数によってウィンドウを削除するかどうかを制御するために使用できます（<a "
+"class=\"pxref\" href=\"#Deleting-Windows\">ウィンドウの削除</a> を参照）。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
@@ -579032,14 +579743,19 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
 #: build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "These functions accept a display (either a frame or the name of a "
+#| "terminal) as an optional argument.  We hope in the future to make Emacs "
+#| "support different colors on different text terminals; then this argument "
+#| "will specify which terminal to operate on (the default being the selected "
+#| "frame&rsquo;s terminal; see <a class=\"pxref\" href=\"#Input-"
+#| "Focus\">Input Focus</a>).  At present, though, the <var "
+#| "class=\"var\">frame</var> argument has no effect."
 msgid ""
 "These functions accept a display (either a frame or the name of a terminal) "
-"as an optional argument.  We hope in the future to make Emacs support "
-"different colors on different text terminals; then this argument will "
-"specify which terminal to operate on (the default being the selected "
-"frame&rsquo;s terminal; see <a class=\"pxref\" href=\"#Input-Focus\">Input "
-"Focus</a>).  At present, though, the <var class=\"var\">frame</var> argument "
-"has no effect."
+"as an optional argument.  The default is the selected frame&rsquo;s terminal "
+"(see <a class=\"pxref\" href=\"#Input-Focus\">Input Focus</a>)."
 msgstr ""
 "これらの関数は、オプション引数としてディスプレイ（フレームまたはターミナル"
 "名）を受け取ります。将来的には、Emacsが異なるテキストターミナルでそれぞれ異な"
@@ -582789,7 +583505,23 @@ msgid ""
 "all, unless <code class=\"code\">buffer-invisibility-spec</code> specifies "
 "that invisible text should be displayed as ellipsis (see <a class=\"pxref\" "
 "href=\"#Invisible-Text\">Invisible Text</a>)."
-msgstr "これらの関数は、各文字、画像、および空白領域を、画面上で占有する列数に基づいてカウントします。つまり、文字は表示幅に応じてカウントされ、制御文字は <code class=\"code\">ctl-arrow</code> の値に応じて 2 列または 4 列を占有するものとしてカウントされ、タブは <code class=\"code\">tab-width</code> の値およびタブが始まる列（<a class=\"pxref\" href=\"#Usual-Display\">一般的な表示規約</a> を参照）に応じた列数を占有するものとしてカウントされ、文字と絵文字の合成シーケンスは、表示に使用されるグリフの幅に基づいてカウントされます。デフォルトでは、文字の表示幅は、その表示に影響を与える表示テーブル（存在する場合）（<a class=\"pxref\" href=\"#Display-Tables\">表示テーブル</a> を参照）に従い、画像と空白領域は画面上の幅に基づいてカウントされ（<a class=\"pxref\" href=\"#Other-Display-Specs\">その他の表示仕様</a> を参照）、<code class=\"code\">invisible</code> テキストプロパティを持ち、したがって画面上に表示されない文字は、<code class=\"code\">buffer-invisibility-spec</code> で不可視テキストを省略記号として表示するように指定されていない限り、一切カウントされません（<a class=\"pxref\" href=\"#Invisible-Text\">不可視テキスト</a> を参照）。"
+msgstr ""
+"これらの関数は、各文字、画像、および空白領域を、画面上で占有する列数に基づい"
+"てカウントします。つまり、文字は表示幅に応じてカウントされ、制御文字は <code "
+"class=\"code\">ctl-arrow</code> の値に応じて 2 列または 4 列を占有するものと"
+"してカウントされ、タブは <code class=\"code\">tab-width</code> の値およびタブ"
+"が始まる列（<a class=\"pxref\" href=\"#Usual-Display\">一般的な表示規約</a> "
+"を参照）に応じた列数を占有するものとしてカウントされ、文字と絵文字の合成シー"
+"ケンスは、表示に使用されるグリフの幅に基づいてカウントされます。デフォルトで"
+"は、文字の表示幅は、その表示に影響を与える表示テーブル（存在する場合）（<a "
+"class=\"pxref\" href=\"#Display-Tables\">表示テーブル</a> を参照）に従い、画"
+"像と空白領域は画面上の幅に基づいてカウントされ（<a class=\"pxref\" "
+"href=\"#Other-Display-Specs\">その他の表示仕様</a> を参照）、<code "
+"class=\"code\">invisible</code> テキストプロパティを持ち、したがって画面上に"
+"表示されない文字は、<code class=\"code\">buffer-invisibility-spec</code> で不"
+"可視テキストを省略記号として表示するように指定されていない限り、一切カウント"
+"されません（<a class=\"pxref\" href=\"#Invisible-Text\">不可視テキスト</a> を"
+"参照）。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
@@ -582804,7 +583536,14 @@ msgid ""
 "might not be column 0, because columns are counted in logical order, not in "
 "visual order.  Also, in right-to-left paragraphs, column 0 is the rightmost "
 "one, at the right edge of the window."
-msgstr "列番号の計算では、ウィンドウの幅や水平スクロール量は考慮されません。そのため、列の値はウィンドウ幅を超えるなど、任意に大きな値になることがあります。最初の列は0番とされており、通常は最左端の列となりますが、双方向テキストが表示用に再配置される場合（<a class=\"pxref\" href=\"#Bidirectional-Display\">双方向表示</a>を参照）、列は視覚的な順序ではなく論理的な順序でカウントされるため、画面上の最左端の列が必ずしも列0になるとは限りません。また、右から左へ記述される段落では、列0はウィンドウの右端にある最右端の列となります。"
+msgstr ""
+"列番号の計算では、ウィンドウの幅や水平スクロール量は考慮されません。そのた"
+"め、列の値はウィンドウ幅を超えるなど、任意に大きな値になることがあります。最"
+"初の列は0番とされており、通常は最左端の列となりますが、双方向テキストが表示用"
+"に再配置される場合（<a class=\"pxref\" href=\"#Bidirectional-Display\">双方向"
+"表示</a>を参照）、列は視覚的な順序ではなく論理的な順序でカウントされるため、"
+"画面上の最左端の列が必ずしも列0になるとは限りません。また、右から左へ記述され"
+"る段落では、列0はウィンドウの右端にある最右端の列となります。"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
@@ -583273,14 +584012,25 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
 #: build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "Each property has a name and a value.  Both of these can be any Lisp "
+#| "object, but the name is normally a symbol.  Typically each property name "
+#| "symbol is used for a particular purpose; for instance, the text property "
+#| "<code class=\"code\">face</code> specifies the faces for displaying the "
+#| "character (see <a class=\"pxref\" href=\"#Special-Properties\">Properties "
+#| "with Special Meanings</a>).  The usual way to access the property list is "
+#| "to specify a name and ask what value corresponds to it."
 msgid ""
-"Each property has a name and a value.  Both of these can be any Lisp object, "
-"but the name is normally a symbol.  Typically each property name symbol is "
-"used for a particular purpose; for instance, the text property <code "
-"class=\"code\">face</code> specifies the faces for displaying the character "
-"(see <a class=\"pxref\" href=\"#Special-Properties\">Properties with Special "
-"Meanings</a>).  The usual way to access the property list is to specify a "
-"name and ask what value corresponds to it."
+"Each property has a <em class=\"dfn\">name</em>, which identifies it<a "
+"class=\"footnote\" id=\"DOCF27\" href=\"#FOOT27\"><sup>27</sup></a>, and a "
+"value.  Both of these can be any Lisp object, but the name is normally a "
+"symbol.  Typically each symbol that identifies a property is used for a "
+"particular purpose; for instance, the text property <code "
+"class=\"code\">face</code> specifies the typefaces for displaying the "
+"character (see <a class=\"pxref\" href=\"#Special-Properties\">Properties "
+"with Special Meanings</a>).  The usual way to access the property list is to "
+"specify a name and ask what value corresponds to it."
 msgstr ""
 "各プロパティには名前と値があります。どちらも任意のLispオブジェクトで構いませ"
 "んが、名前は通常シンボルです。一般的に、各プロパティ名のシンボルは特定の目的"
@@ -583579,14 +584329,22 @@ msgstr ""
 "href=\"#Index\" title=\"索引\" rel=\"index\">索引</a>]</span>"
 
 # Machine-translated by PLaMo Translate.
-#. type: Content of: <html><body><div><hr><div><hr><div><hr><div><dl><dd><p>
+#. type: Content of: <html><body><div><hr><div><hr><div><hr><div><p>
 #: build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "This function is modeled after <code class=\"code\">search-forward</code> "
+#| "(see <a class=\"pxref\" href=\"#String-Search\">Searching for Strings</"
+#| "a>) and friends, in that it moves point, but it also returns a structure "
+#| "that describes the match instead of returning it in <code "
+#| "class=\"code\">match-beginning</code> and friends."
 msgid ""
-"This function is modeled after <code class=\"code\">search-forward</code> "
-"(see <a class=\"pxref\" href=\"#String-Search\">Searching for Strings</a>) "
-"and friends, in that it moves point, but it also returns a structure that "
-"describes the match instead of returning it in <code class=\"code\">match-"
-"beginning</code> and friends."
+"The following two functions are different from the ones described above, in "
+"that they are modeled after <code class=\"code\">search-forward</code> (see "
+"<a class=\"pxref\" href=\"#String-Search\">Searching for Strings</a>) and "
+"friends: they do move point, but they also return a structure that describes "
+"the match instead of returning it in <code class=\"code\">match-beginning</"
+"code> and friends."
 msgstr ""
 "この関数は、ポイントを移動させる点では <code class=\"code\">search-forward</"
 "code>（<a class=\"pxref\" href=\"#String-Search\">文字列の検索</a> を参照）や"
@@ -597694,10 +598452,19 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><p>
 #: build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "More commonly, a face is referred to via a <em class=\"dfn\">face name</"
+#| "em>: a Lisp symbol associated with a set of face attributes<a "
+#| "class=\"footnote\" id=\"DOCF33\" href=\"#FOOT33\"><sup>33</sup></a>.  "
+#| "Named faces are defined using the <code class=\"code\">defface</code> "
+#| "macro (see <a class=\"pxref\" href=\"#Defining-Faces\">Defining Faces</"
+#| "a>).  Emacs comes with several standard named faces (see <a "
+#| "class=\"pxref\" href=\"#Basic-Faces\">Basic Faces</a>)."
 msgid ""
 "More commonly, a face is referred to via a <em class=\"dfn\">face name</em>: "
 "a Lisp symbol associated with a set of face attributes<a class=\"footnote\" "
-"id=\"DOCF33\" href=\"#FOOT33\"><sup>33</sup></a>.  Named faces are defined "
+"id=\"DOCF34\" href=\"#FOOT34\"><sup>34</sup></a>.  Named faces are defined "
 "using the <code class=\"code\">defface</code> macro (see <a class=\"pxref\" "
 "href=\"#Defining-Faces\">Defining Faces</a>).  Emacs comes with several "
 "standard named faces (see <a class=\"pxref\" href=\"#Basic-Faces\">Basic "
@@ -598858,10 +599625,27 @@ msgstr ""
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><hr><div><hr><div><p>
 #: build/html/mono/elisp.html
+#, fuzzy
+#| msgid ""
+#| "Before Emacs can draw a character on a graphical display, it must select "
+#| "a <em class=\"dfn\">font</em> for that character<a class=\"footnote\" "
+#| "id=\"DOCF34\" href=\"#FOOT34\"><sup>34</sup></a>.  See <a data-"
+#| "manual=\"emacs\" href=\"https://www.gnu.org/software/emacs/manual/"
+#| "html_mono/emacs.html#Fonts\">Fonts</a> in <cite class=\"cite\">The GNU "
+#| "Emacs Manual</cite>.  Normally, Emacs automatically chooses a font based "
+#| "on the faces assigned to that character&mdash;specifically, the face "
+#| "attributes <code class=\"code\">:family</code>, <code "
+#| "class=\"code\">:weight</code>, <code class=\"code\">:slant</code>, and "
+#| "<code class=\"code\">:width</code> (see <a class=\"pxref\" href=\"#Face-"
+#| "Attributes\">Face Attributes</a>).  The choice of font also depends on "
+#| "the character to be displayed; some fonts can only display a limited set "
+#| "of characters.  If no available font exactly fits the requirements, Emacs "
+#| "looks for the <em class=\"dfn\">closest matching font</em>.  The "
+#| "variables in this section control how Emacs makes this selection."
 msgid ""
 "Before Emacs can draw a character on a graphical display, it must select a "
 "<em class=\"dfn\">font</em> for that character<a class=\"footnote\" "
-"id=\"DOCF34\" href=\"#FOOT34\"><sup>34</sup></a>.  See <a data-"
+"id=\"DOCF35\" href=\"#FOOT35\"><sup>35</sup></a>.  See <a data-"
 "manual=\"emacs\" href=\"https://www.gnu.org/software/emacs/manual/html_mono/"
 "emacs.html#Fonts\">Fonts</a> in <cite class=\"cite\">The GNU Emacs Manual</"
 "cite>.  Normally, Emacs automatically chooses a font based on the faces "
@@ -619869,7 +620653,9 @@ msgstr "<a href=\"#index-column_002d0\"><code>column-0</code></a>"
 msgid ""
 "<a href=\"#index-column_002dignore_002dprops\"><code>column-ignore-props</"
 "code></a>"
-msgstr "<a href=\"#index-column_002dignore_002dprops\"><code>column-ignore-props</code></a>"
+msgstr ""
+"<a href=\"#index-column_002dignore_002dprops\"><code>column-ignore-props</"
+"code></a>"
 
 # Machine-translated by PLaMo Translate.
 #. type: Content of: <html><body><div><hr><div><div><table><tr><td>
@@ -671494,6 +672280,98 @@ msgstr ""
 "この文脈において、<em class=\"dfn\">フォント</em>という用語は Font Lock とは"
 "無関係です（<a class=\"pxref\" href=\"#Font-Lock-Mode\">Font Lock モード</a>"
 "を参照）。"
+
+# Machine-translated by PLaMo Translate.
+#~ msgid ""
+#~ "Emit debugging symbols with the native code.  This allows easier "
+#~ "debugging of the native code with debuggers such as <code "
+#~ "class=\"command\">gdb</code>."
+#~ msgstr ""
+#~ "ネイティブコードと共にデバッグシンボルを出力します。これにより、<code "
+#~ "class=\"command\">gdb</code>などのデバッガを用いてネイティブコードをより容"
+#~ "易にデバッグできるようになります。"
+
+# Machine-translated by PLaMo Translate.
+#~ msgid ""
+#~ "Return non-<code class=\"code\">nil</code> if <var "
+#~ "class=\"var\">sequence</var> is shorter than <var class=\"var\">length</"
+#~ "var>.  This may be more efficient than computing the length of <var "
+#~ "class=\"var\">sequence</var> if <var class=\"var\">sequence</var> is a "
+#~ "long list."
+#~ msgstr ""
+#~ "<var class=\"var\">sequence</var> が <var class=\"var\">length</var> より"
+#~ "短い場合は、non-<code class=\"code\">nil</code> を返します。<var "
+#~ "class=\"var\">sequence</var> が長いリストである場合、<var "
+#~ "class=\"var\">sequence</var> の長さを計算するよりも効率的かもしれません。"
+
+# Machine-translated by PLaMo Translate.
+#~ msgid ""
+#~ "Return non-<code class=\"code\">nil</code> if <var "
+#~ "class=\"var\">sequence</var> is longer than <var class=\"var\">length</"
+#~ "var>."
+#~ msgstr ""
+#~ "<var class=\"var\">sequence</var> が <var class=\"var\">length</var> より"
+#~ "長い場合は、<code class=\"code\">nil</code> 以外を返す。"
+
+# Machine-translated by PLaMo Translate.
+#~ msgid ""
+#~ "Return non-<code class=\"code\">nil</code> if the length of <var "
+#~ "class=\"var\">sequence</var> is equal to <var class=\"var\">length</var>."
+#~ msgstr ""
+#~ "<var class=\"var\">sequence</var>の長さが<var class=\"var\">length</var>と"
+#~ "等しい場合は、non-<code class=\"code\">nil</code>を返す。"
+
+# Machine-translated by PLaMo Translate.
+#~ msgid ""
+#~ "The printed representation of an uninterned symbol whose name is <var "
+#~ "class=\"var\">foo</var> is &lsquo;<samp class=\"samp\">#:<var "
+#~ "class=\"var\">foo</var></samp>&rsquo; (see <a class=\"pxref\" "
+#~ "href=\"Symbol-Type.html\">Symbol Type</a>)."
+#~ msgstr ""
+#~ "名前が <var class=\"var\">foo</var> である内部化されていないシンボルの印刷"
+#~ "表現は &lsquo;<samp class=\"samp\">#:<var class=\"var\">foo</var></"
+#~ "samp>&rsquo; となります（<a class=\"pxref\" href=\"Symbol-Type.html\">シン"
+#~ "ボル型</a>を参照）。"
+
+# Machine-translated by PLaMo Translate.
+#~ msgid "&lsquo;<samp class=\"samp\">#N</samp>&rsquo;"
+#~ msgstr "&lsquo;<samp class=\"samp\">#N</samp>&rsquo;"
+
+# Machine-translated by PLaMo Translate.
+#~ msgid "&lsquo;<samp class=\"samp\">#N=</samp>&rsquo;"
+#~ msgstr "&lsquo;<samp class=\"samp\">#N=</samp>&rsquo;"
+
+# Machine-translated by PLaMo Translate.
+#~ msgid "&lsquo;<samp class=\"samp\">#N#</samp>&rsquo;"
+#~ msgstr "&lsquo;<samp class=\"samp\">#N#</samp>&rsquo;"
+
+# Machine-translated by PLaMo Translate.
+#~ msgid "&lsquo;<samp class=\"samp\">#xN</samp>&rsquo;"
+#~ msgstr "&lsquo;<samp class=\"samp\">#xN</samp>&rsquo;"
+
+# Machine-translated by PLaMo Translate.
+#~ msgid "&lsquo;<samp class=\"samp\">#oN</samp>&rsquo;"
+#~ msgstr "&lsquo;<samp class=\"samp\">#oN</samp>&rsquo;"
+
+# Machine-translated by PLaMo Translate.
+#~ msgid "&lsquo;<samp class=\"samp\">#bN</samp>&rsquo;"
+#~ msgstr "&lsquo;<samp class=\"samp\">#bN</samp>&rsquo;"
+
+# Machine-translated by PLaMo Translate.
+#~ msgid "&lsquo;<samp class=\"samp\">#@N</samp>&rsquo;"
+#~ msgstr "&lsquo;<samp class=\"samp\">#@N</samp>&rsquo;"
+
+# Machine-translated by PLaMo Translate.
+#~ msgid ""
+#~ "The printed representation of an uninterned symbol whose name is <var "
+#~ "class=\"var\">foo</var> is &lsquo;<samp class=\"samp\">#:<var "
+#~ "class=\"var\">foo</var></samp>&rsquo; (see <a class=\"pxref\" "
+#~ "href=\"#Symbol-Type\">Symbol Type</a>)."
+#~ msgstr ""
+#~ "名前が <var class=\"var\">foo</var> である内部化されていないシンボルの印刷"
+#~ "表現は &lsquo;<samp class=\"samp\">#:<var class=\"var\">foo</var></"
+#~ "samp>&rsquo; となります（<a class=\"pxref\" href=\"#Symbol-Type\">シンボル"
+#~ "型</a>を参照）。"
 
 # Machine-translated by PLaMo Translate.
 #~ msgid ""
