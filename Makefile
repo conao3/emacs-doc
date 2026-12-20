@@ -80,6 +80,7 @@ deploy:
 check:
 	nix fmt -- --ci
 	shellcheck scripts/*.sh
+	python3 -B -m unittest discover -s scripts -p 'test_*.py'
 	for manual in $(MANUALS); do msgfmt --check-format -o /dev/null po/$$manual.ja.po || exit 1; done
 
 .PHONY: clean

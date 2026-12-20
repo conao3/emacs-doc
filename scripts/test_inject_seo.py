@@ -1,0 +1,249 @@
+import importlib.util
+import json
+import re
+import tempfile
+import unittest
+from html import unescape
+from pathlib import Path
+
+
+SPEC = importlib.util.spec_from_file_location(
+    "inject_seo", Path(__file__).with_name("inject-seo.py")
+)
+seo = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(seo)
+
+NOTICE = (
+    '<div class="mt-notice" lang="ja" style="border:1px solid #c9c9c9">'
+    "GNU Emacs 32.0.50 のマニュアルを PLaMo 翻訳で機械翻訳したものです。誤訳を含むことがあります。"
+    '原文: <a href="https://www.gnu.org/software/emacs/manual/html_node/emacs/Init-File.html" lang="en">'
+    "https://www.gnu.org/software/emacs/manual/html_node/emacs/Init-File.html</a></div>"
+)
+NAV = """<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">次へ: </span><span
+class="nav-link"><a href="Authentication.html" accesskey="n"
+rel="next">永続的な認証情報の保持</a></span></span>, <span class="nav-button">[<a
+href="Concept-Index.html" title="索引" rel="index">索引</a>]</span></p>
+<hr>"""
+
+
+def page(title, description, body):
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>{title}</title>
+
+<meta name="description" content="{description}">
+<meta name="keywords" content="{description}">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style type="text/css">
+kbd.kbd {{font-style: oblique}}
+</style>
+
+
+</head>
+
+<body lang="ja">
+{NOTICE}
+{body}
+</body>
+</html>
+"""
+
+
+SPLIT_BODY = f"""<div class="section-level-extent" id="Init-File">
+{NAV}
+<h3 class="section" id="The-Emacs-Initialization-File"><span>51.4 Emacsの初期化ファイル<a class="copiable-link"
+href="#The-Emacs-Initialization-File"> &para;</a></span></h3>
+<a class="index-entry-id" id="index-init-file"></a>
+
+<p><!-- /@w -->
+Emacsを起動すると、通常は<em class="dfn">初期化ファイル</em>（略して<em
+class="dfn">initファイル</em>）からLispプログラムをロードしようとします。<kbd
+class="kbd">M-x&nbsp;customize</kbd>（<a class="pxref"
+href="Easy-Customization.html">簡単なカスタマイズインターフェース</a>を参照）で行ったカスタマイズもinitファイルに保存されます。
+</p>
+<div class="example">
+<pre class="example-preformatted">(setq inhibit-startup-screen t)
+</pre></div>
+<p>Emacsの設定をすべて一つのディレクトリにまとめておくと便利な場合があります。その場合は、<samp
+class="file">~/.emacs.d/init.el</samp> を使用してください。
+</p>
+<ul class="mini-toc">
+<li><a href="Init-Syntax.html" accesskey="1">Initファイルの構文</a></li>
+</ul>
+</div>"""
+
+INDEX_BODY = f"""<div class="appendix-level-extent" id="Command-Index">
+{NAV}
+<h2 class="appendix" id="Command-and-Function-Index"><span>付録 コマンド索引</span></h2>
+<div class="printindex fn-printindex">
+<table class="fn-entries-printindex" border="0">
+<tr><td class="printindex-index-entry"><a href="Mark.html"><code>set-mark-command</code></a></td></tr>
+</table>
+</div>
+</div>"""
+
+MONO_BODY = """<div class="top-level-extent" id="Top">
+<h1 class="top" id="An-Introduction"><span>Emacs Lispによるプログラミング入門</span></h1>
+<p>これは、プログラマーではない方向けの<cite class="cite">Emacs Lispによるプログラミング入門</cite>です。
+</p><br>
+<p>Copyright &copy; 1990&ndash;2026 Free Software
+Foundation, Inc.
+</p><br>
+<p>印刷版は<a class="uref"
+href="https://shop.fsf.org/">https://shop.fsf.org/</a>にて入手可能です。
+</p>
+<p>ISBN 1-882114-43-4
+</p>
+<blockquote class="quotation">
+<p>本ドキュメントは、GNU自由ドキュメントライセンスの条件に基づき、複製、頒布、および改変することが許可されています。
+</p></blockquote>
+<p>このマスターメニューでは、まず各章と索引が一覧表示され、次に各章内のすべてのノードが一覧表示されます。
+</p>
+<div class="region-contents" id="SEC_Contents">
+<h2 class="contents-heading">目次</h2>
+</div>
+<div class="chapter-level-extent" id="List-Processing">
+<p>プログラミングに馴染みのない者にとって、Lispは奇妙なプログラミング言語に見える。
+</p>
+</div>
+</div>
+<div class="footnotes-segment">
+<h5 class="footnote-body-heading">脚注</h5>
+<p>脚注の本文です。</p>
+</div>"""
+
+
+def extract(html):
+    metas = {
+        key: unescape(value)
+        for key, value in re.findall(
+            r'<meta (?:name|property)="((?:og:)?description)" content="([^"]*)">', html
+        )
+    }
+    match = re.search(r'<script type="application/ld\+json">\n(.*?)\n</script>', html, re.S)
+    data = json.loads(match.group(1).replace(r"<\/", "</"))
+    metas["ld"] = data["@graph"][0]["description"]
+    return metas
+
+
+class InjectPageTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    def inject(self, html, manual="emacs", url="https://emacs-doc.conao3.com/emacs/Init-File"):
+        path = Path(self.tmp.name) / "page.html"
+        path.write_text(html, encoding="utf-8")
+        seo.inject_page(path, manual, url)
+        return path.read_text(encoding="utf-8")
+
+    def description(self, html, **kwargs):
+        out = self.inject(html, **kwargs)
+        metas = extract(out)
+        self.assertEqual(out.count('<meta name="description"'), 1)
+        self.assertEqual(metas["description"], metas["og:description"])
+        self.assertEqual(metas["description"], metas["ld"])
+        return metas["description"]
+
+    def test_split_page_uses_japanese_body(self):
+        html = page("Initファイル (GNU Emacs マニュアル)", "Init File (GNU Emacs Manual)", SPLIT_BODY)
+        description = self.description(html)
+        self.assertNotIn("Init File (GNU Emacs Manual)", description)
+        self.assertTrue(description.startswith("Emacsを起動すると、通常は初期化ファイル（略してinitファイル）から"))
+        self.assertIn("M-x customizeで行ったカスタマイズ", description)
+        for excluded in ("次へ", "索引", "setq", "/@w", "Initファイルの構文", "PLaMo", "を参照"):
+            self.assertNotIn(excluded, description)
+        self.assertNotRegex(description, r"\s{2,}")
+        self.assertLessEqual(len(description), seo.DESCRIPTION_MAX)
+
+    def test_menu_only_page_falls_back_to_template(self):
+        html = page("コマンド索引 (GNU Emacs マニュアル)", "Command Index (GNU Emacs Manual)", INDEX_BODY)
+        self.assertEqual(
+            self.description(html),
+            "GNU Emacs マニュアルの「コマンド索引」を PLaMo 翻訳で日本語に機械翻訳したページです。",
+        )
+
+    def test_untranslated_page_falls_back_to_template(self):
+        body = "<p>Emacs is the extensible, customizable, self-documenting editor.</p>"
+        html = page("リスト処理（Emacs Lispによるプログラミング）", "List Processing", body)
+        self.assertEqual(
+            self.description(html, manual="eintr"),
+            "Emacs Lisp プログラミング入門の「リスト処理」を PLaMo 翻訳で日本語に機械翻訳したページです。",
+        )
+
+    def test_fallback_has_no_prohibited_symbols(self):
+        html = page("コマンド索引 (GNU Emacs マニュアル)", "Command Index", INDEX_BODY)
+        self.assertNotRegex(self.description(html), "[·・—]")
+
+    def test_mono_page_skips_front_matter(self):
+        html = page("Emacs Lispによるプログラミング", "Programming in Emacs Lisp", MONO_BODY)
+        description = self.description(
+            html, manual="eintr", url="https://emacs-doc.conao3.com/mono/eintr"
+        )
+        self.assertEqual(
+            description,
+            "これは、プログラマーではない方向けのEmacs Lispによるプログラミング入門です。"
+            "このマスターメニューでは、まず各章と索引が一覧表示され、次に各章内のすべてのノードが一覧表示されます。",
+        )
+
+    def test_injection_is_idempotent(self):
+        html = page("Initファイル (GNU Emacs マニュアル)", "Init File (GNU Emacs Manual)", SPLIT_BODY)
+        once = self.inject(html)
+        path = Path(self.tmp.name) / "page.html"
+        seo.inject_page(path, "emacs", "https://emacs-doc.conao3.com/emacs/Init-File")
+        self.assertEqual(path.read_text(encoding="utf-8"), once)
+        self.assertEqual(once.count(seo.SEO_START), 1)
+
+    def test_description_is_escaped(self):
+        body = '<p>エレクトリック文字は、&lt;、&gt;、&amp;、&quot;、&lt;/script&gt; です。</p>'
+        out = self.inject(page("Electric C (GNU Emacs マニュアル)", "Electric C", body))
+        self.assertIn(
+            '<meta name="description" content="エレクトリック文字は、&lt;、&gt;、&amp;、&quot;、&lt;/script&gt; です。">',
+            out,
+        )
+        self.assertNotIn("</script> です", out)
+        self.assertEqual(extract(out)["ld"], "エレクトリック文字は、<、>、&、\"、</script> です。")
+
+    def test_long_text_is_cut_at_sentence_end(self):
+        sentence = "これは説明のための十分に長い日本語の文で、検索結果に表示される要約の長さを確かめるためのものです。"
+        description = self.description(page("長文 (GNU Emacs マニュアル)", "Long", f"<p>{sentence * 4}</p>"))
+        self.assertLessEqual(len(description), seo.DESCRIPTION_MAX)
+        self.assertTrue(description.endswith("。"))
+        self.assertGreaterEqual(len(description), seo.SENTENCE_MIN)
+
+    def test_text_without_sentence_end_is_cut_at_clause(self):
+        clause = "これは句点を含まない長い日本語の節です、"
+        description = self.description(page("長文 (GNU Emacs マニュアル)", "Long", f"<p>{clause * 10}</p>"))
+        self.assertLessEqual(len(description), seo.DESCRIPTION_MAX)
+        self.assertTrue(description.endswith("です…"))
+
+    def test_footnote_markers_are_dropped(self):
+        body = (
+            '<p>これをポイントと呼びます<a class="footnote" id="DOCF2" href="#FOOT2"><sup>2</sup></a>。</p>'
+            '<div class="footnotes-segment"><p><a class="footnote-body-heading" href="#DOCF2">(2)</a></p></div>'
+        )
+        self.assertEqual(
+            self.description(page("ポイント (GNU Emacs マニュアル)", "Point", body)),
+            "これをポイントと呼びます。",
+        )
+
+    def test_table_entries_are_used_only_without_prose(self):
+        table = '<dl class="table"><dt><kbd>M-l</kbd></dt><dd><p>最後の単語を小文字に変換してください。</p></dd></dl>'
+        prose = "<p>非常によくある間違いに、単語の大文字と小文字を打ち間違えることがあります。</p>"
+        self.assertEqual(
+            self.description(page("大文字 (GNU Emacs マニュアル)", "Case", table + prose)),
+            "非常によくある間違いに、単語の大文字と小文字を打ち間違えることがあります。",
+        )
+        self.assertEqual(
+            self.description(page("大文字 (GNU Emacs マニュアル)", "Case", table)),
+            "最後の単語を小文字に変換してください。",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

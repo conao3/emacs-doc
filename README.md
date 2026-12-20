@@ -75,7 +75,7 @@ $ make fetch site
 $ make check
 ```
 
-`make check` runs `nix fmt -- --ci`, shellcheck on `scripts/`, and `msgfmt --check-format` on the catalogs.
+`make check` runs `nix fmt -- --ci`, shellcheck on `scripts/`, the unit tests in `scripts/test_*.py`, and `msgfmt --check-format` on the catalogs.
 
 ## License
 
