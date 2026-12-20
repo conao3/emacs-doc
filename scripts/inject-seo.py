@@ -46,6 +46,7 @@ class ManualHead(HTMLParser):
         self.in_title = False
         self.title_parts = []
         self.descriptions = []
+        self.redirect = False
         self.line_offsets = [0]
         for line in head.split("\n"):
             self.line_offsets.append(self.line_offsets[-1] + len(line) + 1)
@@ -57,6 +58,8 @@ class ManualHead(HTMLParser):
             self.in_title = True
         if tag == "meta":
             attrs = dict(attrs)
+            if (attrs.get("http-equiv") or "").lower() == "refresh":
+                self.redirect = True
             if (attrs.get("name") or "").lower() == "description":
                 line, column = self.getpos()
                 start = self.line_offsets[line - 1] + column
@@ -177,7 +180,7 @@ def meta(key, value, attribute="name"):
     return f'<meta {attribute}="{key}" content="{escape(value)}">'
 
 
-def manual_metadata(manual, title, description, canonical):
+def manual_metadata(manual, title, description, canonical, redirect=False):
     manual_url = f"{HOME}{manual}/"
     crumbs = [(SITE_NAME, HOME), (MANUALS[manual], manual_url)]
     if canonical != manual_url:
@@ -224,6 +227,7 @@ def manual_metadata(manual, title, description, canonical):
         "description": description,
     }
     return "\n".join([
+        *([meta("robots", "noindex, follow")] if redirect else []),
         meta("author", "conao3"),
         meta("theme-color", "#ffffff"),
         '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
@@ -241,6 +245,7 @@ def manual_metadata(manual, title, description, canonical):
 
 
 def inject_page(page, manual, canonical):
+    """Add SEO metadata to PAGE and return whether it is a makeinfo redirect page."""
     head, end_tag, body = page.read_text(encoding="utf-8").partition("\n</head>")
     if not end_tag:
         raise ValueError(f"{page}: missing closing head tag")
@@ -261,27 +266,24 @@ def inject_page(page, manual, canonical):
     else:
         head += f"\n{description_tag}"
 
-    metadata = manual_metadata(manual, title, description, canonical)
+    metadata = manual_metadata(manual, title, description, canonical, parsed.redirect)
     page.write_text(
         f"{head.rstrip()}\n{SEO_START}{metadata}{end_tag}{body}", encoding="utf-8"
     )
+    return parsed.redirect
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Add SEO metadata to translated manuals")
-    parser.add_argument("dist", type=Path)
-    dist = parser.parse_args().dist
-
+def inject_site(dist):
     urls = [HOME]
     for manual in MANUALS:
         manual_url = f"{HOME}{manual}/"
         for page in sorted((dist / manual).glob("*.html")):
             url = manual_url if page.name == "index.html" else manual_url + quote(page.stem)
-            inject_page(page, manual, url)
-            urls.append(url)
+            if not inject_page(page, manual, url):
+                urls.append(url)
         url = f"{HOME}mono/{manual}"
-        inject_page(dist / "mono" / f"{manual}.html", manual, url)
-        urls.append(url)
+        if not inject_page(dist / "mono" / f"{manual}.html", manual, url):
+            urls.append(url)
 
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for url in sorted(urls):
@@ -290,6 +292,12 @@ def main():
     with (dist / "sitemap.xml").open("wb") as output:
         ET.ElementTree(sitemap).write(output, encoding="utf-8", xml_declaration=True)
         output.write(b"\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Add SEO metadata to translated manuals")
+    parser.add_argument("dist", type=Path)
+    inject_site(parser.parse_args().dist)
 
 
 if __name__ == "__main__":

@@ -118,6 +118,20 @@ href="https://shop.fsf.org/">https://shop.fsf.org/</a>にて入手可能です�
 </div>"""
 
 
+REDIRECT_HEAD = (
+    '<meta name="Generator" content="makeinfo">\n\n'
+    '<meta http-equiv="Refresh" content="0; url=Init-File.html#Find-Init">'
+)
+REDIRECT_BODY = """<p>お探しのノードは <a href="Init-File.html#Find-Init">initファイルの検索</a> にあります。</p>"""
+ROBOTS = '<meta name="robots" content="noindex, follow">'
+
+
+def redirect_page(title):
+    return page(title, title, REDIRECT_BODY).replace(
+        '<meta name="Generator" content="makeinfo">', REDIRECT_HEAD
+    )
+
+
 def extract(html):
     metas = {
         key: unescape(value)
@@ -243,6 +257,81 @@ class InjectPageTest(unittest.TestCase):
             self.description(page("大文字 (GNU Emacs マニュアル)", "Case", table)),
             "最後の単語を小文字に変換してください。",
         )
+
+
+class RedirectPageTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name) / "page.html"
+
+    def inject(self, html, url="https://emacs-doc.conao3.com/emacs/Find-Init"):
+        self.path.write_text(html, encoding="utf-8")
+        redirect = seo.inject_page(self.path, "emacs", url)
+        return redirect, self.path.read_text(encoding="utf-8")
+
+    def test_redirect_page_is_detected_and_noindexed(self):
+        redirect, out = self.inject(redirect_page("initファイルの検索 (GNU Emacs マニュアル)"))
+        self.assertTrue(redirect)
+        self.assertEqual(out.count(ROBOTS), 1)
+        head = out.partition("</head>")[0]
+        self.assertIn(ROBOTS, head.partition(seo.SEO_START)[2])
+        self.assertIn('<link rel="canonical" href="https://emacs-doc.conao3.com/emacs/Find-Init">', out)
+        self.assertIn('<meta http-equiv="Refresh" content="0; url=Init-File.html#Find-Init">', out)
+
+    def test_redirect_injection_is_idempotent(self):
+        _, once = self.inject(redirect_page("initファイルの検索 (GNU Emacs マニュアル)"))
+        self.assertTrue(seo.inject_page(self.path, "emacs", "https://emacs-doc.conao3.com/emacs/Find-Init"))
+        twice = self.path.read_text(encoding="utf-8")
+        self.assertEqual(twice, once)
+        self.assertEqual(twice.count(ROBOTS), 1)
+
+    def test_content_page_is_not_noindexed(self):
+        html = page("Initファイル (GNU Emacs マニュアル)", "Init File (GNU Emacs Manual)", SPLIT_BODY)
+        redirect, out = self.inject(html, url="https://emacs-doc.conao3.com/emacs/Init-File")
+        self.assertFalse(redirect)
+        self.assertNotIn('name="robots"', out)
+
+    def test_redirect_text_without_refresh_is_not_a_redirect(self):
+        redirect, out = self.inject(page("検索 (GNU Emacs マニュアル)", "Find", REDIRECT_BODY))
+        self.assertFalse(redirect)
+        self.assertNotIn('name="robots"', out)
+
+
+class InjectSiteTest(unittest.TestCase):
+    def test_sitemap_excludes_redirect_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp)
+            (dist / "mono").mkdir()
+            for manual in seo.MANUALS:
+                (dist / manual).mkdir()
+                (dist / manual / "index.html").write_text(
+                    page("トップ (GNU Emacs マニュアル)", "Top", SPLIT_BODY), encoding="utf-8"
+                )
+                (dist / "mono" / f"{manual}.html").write_text(
+                    page("全体 (GNU Emacs マニュアル)", "Mono", SPLIT_BODY), encoding="utf-8"
+                )
+            (dist / "emacs" / "Init-File.html").write_text(
+                page("Initファイル (GNU Emacs マニュアル)", "Init File", SPLIT_BODY), encoding="utf-8"
+            )
+            (dist / "emacs" / "Find-Init.html").write_text(
+                redirect_page("initファイルの検索 (GNU Emacs マニュアル)"), encoding="utf-8"
+            )
+
+            for _ in range(2):
+                seo.inject_site(dist)
+                ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+                locs = [
+                    loc.text
+                    for loc in seo.ET.parse(dist / "sitemap.xml").getroot().iterfind("s:url/s:loc", ns)
+                ]
+                self.assertIn(f"{seo.HOME}emacs/Init-File", locs)
+                self.assertNotIn(f"{seo.HOME}emacs/Find-Init", locs)
+                self.assertEqual(len(locs), 1 + 2 * len(seo.MANUALS) + 1)
+                redirect = (dist / "emacs" / "Find-Init.html").read_text(encoding="utf-8")
+                self.assertEqual(redirect.count(ROBOTS), 1)
+                content = (dist / "emacs" / "Init-File.html").read_text(encoding="utf-8")
+                self.assertNotIn('name="robots"', content)
 
 
 if __name__ == "__main__":
