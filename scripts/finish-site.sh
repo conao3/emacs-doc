@@ -18,10 +18,10 @@ for manual in emacs elisp eintr; do
 		else
 			original="https://www.gnu.org/software/emacs/manual/html_node/$manual/$name"
 		fi
-		notice="<div class=\"mt-notice\" lang=\"ja\" style=\"border:1px solid #c9c9c9;background:#fafaf5;padding:.5em .8em;margin:0 0 1em;font-size:.9em\">GNU Emacs $version (<a href=\"https://github.com/emacs-mirror/emacs/commit/$revision\">$short</a>) のマニュアルを PLaMo 翻訳で機械翻訳したものです。誤訳を含むことがあります。原文: <a href=\"$original\" lang=\"en\">$original</a> ・ <a href=\"/\">emacs-doc.conao3.com</a></div>"
+		notice="<div class=\"mt-notice\" lang=\"ja\" style=\"border:1px solid #c9c9c9;background:#fafaf5;padding:.5em .8em;margin:0 0 1em;font-size:.9em\">GNU Emacs $version (<a href=\"https://github.com/emacs-mirror/emacs/commit/$revision\">$short</a>) のマニュアルを PLaMo 翻訳で機械翻訳したものです。誤訳を含むことがあります。原文: <a href=\"$original\" lang=\"en\">$original</a> | <a href=\"/\">emacs-doc.conao3.com</a></div>"
 		sed -i \
 			-e 's|^<html>$|<html lang="ja">|' \
-			-e "s|^<body lang=\"en\">\$|<body lang=\"ja\">\n$notice|" \
+			-e "s~^<body lang=\"en\">\$~<body lang=\"ja\">\n$notice~" \
 			"$page"
 	done
 done

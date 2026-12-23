@@ -1,7 +1,7 @@
 import argparse
 import json
 import re
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
@@ -20,7 +20,18 @@ DESCRIPTION_MIN = 100
 DESCRIPTION_MAX = 130
 SENTENCE_MIN = 40
 KANA = re.compile(r"[\u3040-\u30ff]")
-MANUAL_SUFFIX = re.compile(r"\s*[（(][^（）()]*[）)]$")
+MANUAL_NAME = re.compile(
+    r"\s*[（(](?:GNU Emacs|Emacs Lisp ?による|Programming in Emacs Lisp)[^（）()]*[）)]"
+)
+KEYWORDS = re.compile(r'<meta name="keywords" content="([^"]*)">')
+LINK = re.compile(r'(?<![\w-])(href="|content="0; url=)([^"]*)(?=")')
+GNU_NODE = re.compile(
+    r"https://www\.gnu\.org/software/emacs/manual/html_node/(emacs|elisp|eintr)/([^/#]*\.html)(#.*)?"
+)
+MARKUP = re.compile(r"(<!--.*?-->|<[^>]*>)", re.S)
+SYMBOL = re.compile(r"\s*(?:&mdash;|\u2014)\s*|[\u00b7\u30fb]")
+JAPANESE = re.compile(r"[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]")
+WORD = re.compile(r"[A-Za-z0-9\u30a1-\u30fa\u30fc]")
 CROSS_REFERENCE = re.compile(r"[（(][^（）()]*を参照[^（）()]*[）)]")
 SENTENCE_END = "。！？"
 CLAUSE_END = "、，"
@@ -38,6 +49,77 @@ CONTAINERS = SKIPPED_ELEMENTS | {"div", "dl"}
 BLOCKS = CONTAINERS | {
     "p", "ul", "ol", "dt", "dd", "li", "hr", "h1", "h2", "h3", "h4", "h5", "h6",
 }
+
+
+def replace_symbols(html):
+    """Replace middle dots and em dashes in the text and the attributes of HTML."""
+    parts = MARKUP.split(html)
+    texts = "".join(parts[::2])
+    offset = 0
+
+    def replace(match, text, start):
+        before = text[: start + match.start()].rstrip()[-1:]
+        after = text[start + match.end() :].lstrip()[:1]
+        if match[0] in "\u00b7\u30fb":
+            return " " if WORD.match(before) and WORD.match(after) else "、"
+        return "、" if JAPANESE.match(before) or JAPANESE.match(after) else ", "
+
+    for index, part in enumerate(parts):
+        if index % 2:
+            parts[index] = SYMBOL.sub(lambda match: replace(match, part, 0), part)
+        else:
+            parts[index] = SYMBOL.sub(lambda match: replace(match, texts, offset), part)
+            offset += len(part)
+    return "".join(parts)
+
+
+def clean_url(url, pages):
+    """Return the URL that serves the page of the site without a redirect.
+
+    PAGES maps each manual to its file names. The GNU copies of the manuals are
+    used by the cross references between them."""
+    gnu = GNU_NODE.fullmatch(url)
+    if gnu and gnu[2] in pages[gnu[1]]:
+        url = f"/{gnu[1]}/{gnu[2]}{gnu[3] or ''}"
+    elif re.match(r"[\w+.-]+:|//", url):
+        return url
+    path, mark, fragment = url.partition("#")
+    if path == "index.html":
+        path = "./"
+    elif path.endswith("/index.html"):
+        path = path.removesuffix("index.html")
+    else:
+        path = path.removesuffix(".html")
+    return path + mark + fragment
+
+
+def clean_links(html, pages):
+    def lines():
+        for line in html.split("\n"):
+            # The notice links to the original of this page.
+            if line.startswith('<div class="mt-notice"'):
+                yield line
+            else:
+                yield LINK.sub(lambda match: match[1] + clean_url(match[2], pages), line)
+
+    return "\n".join(lines())
+
+
+def page_titles(manual, title, html, is_index):
+    """Return the name of the node and the page title with its English name."""
+    name = MANUALS[manual]
+    if title.endswith(f" | {name}"):
+        return title.removesuffix(f" | {name}"), title
+    keywords = KEYWORDS.search(html)
+    english = " ".join(unescape(keywords[1]).split()) if keywords else ""
+    if is_index:
+        original = re.search(r"\(([^()]*)\)$", english)
+        return name, f"{name} ({original[1]})" if original else name
+    node = " ".join(MANUAL_NAME.sub("", title).split()) or title
+    english = MANUAL_NAME.sub("", english).strip()
+    if english and english.casefold() != node.casefold():
+        node = f"{node} ({english})"
+    return node, f"{node} | {name}"
 
 
 class ManualHead(HTMLParser):
@@ -169,8 +251,7 @@ def body_description(body):
     )
 
 
-def page_description(manual, title, body):
-    node = MANUAL_SUFFIX.sub("", title) or title
+def page_description(manual, node, body):
     return body_description(body) or (
         f"{MANUALS[manual]}の「{node}」を PLaMo 翻訳で日本語に機械翻訳したページです。"
     )
@@ -180,13 +261,13 @@ def meta(key, value, attribute="name"):
     return f'<meta {attribute}="{key}" content="{escape(value)}">'
 
 
-def manual_metadata(manual, title, description, canonical, redirect=False):
+def manual_metadata(manual, title, node, description, canonical, noindex=False):
     manual_url = f"{HOME}{manual}/"
     crumbs = [(SITE_NAME, HOME), (MANUALS[manual], manual_url)]
     if canonical != manual_url:
-        label = title
+        label = node
         if canonical.startswith(f"{HOME}mono/"):
-            label = f"{title} (1 ページ版)"
+            label = f"{node} (1 ページ版)"
         crumbs.append((label, canonical))
     structured_data = {
         "@context": "https://schema.org",
@@ -227,7 +308,7 @@ def manual_metadata(manual, title, description, canonical, redirect=False):
         "description": description,
     }
     return "\n".join([
-        *([meta("robots", "noindex, follow")] if redirect else []),
+        *([meta("robots", "noindex, follow")] if noindex else []),
         meta("author", "conao3"),
         meta("theme-color", "#ffffff"),
         '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
@@ -244,9 +325,10 @@ def manual_metadata(manual, title, description, canonical, redirect=False):
     ])
 
 
-def inject_page(page, manual, canonical):
-    """Add SEO metadata to PAGE and return whether it is a makeinfo redirect page."""
-    head, end_tag, body = page.read_text(encoding="utf-8").partition("\n</head>")
+def inject_page(page, manual, canonical, pages):
+    """Finish PAGE and return whether it is excluded from the search index."""
+    html = clean_links(replace_symbols(page.read_text(encoding="utf-8")), pages)
+    head, end_tag, body = html.partition("\n</head>")
     if not end_tag:
         raise ValueError(f"{page}: missing closing head tag")
     head = head.split(SEO_START, 1)[0]
@@ -254,9 +336,15 @@ def inject_page(page, manual, canonical):
     title = " ".join("".join(parsed.title_parts).split())
     if not title:
         raise ValueError(f"{page}: missing page title")
+    # The one-page manuals repeat the text of the pages for each node.
+    mono = canonical.startswith(f"{HOME}mono/")
+    noindex = parsed.redirect or mono
+    node = title
+    if not mono:
+        node, title = page_titles(manual, title, head, canonical == f"{HOME}{manual}/")
 
     descriptions = parsed.descriptions
-    description = page_description(manual, title, body)
+    description = page_description(manual, node, body)
     description_tag = meta("description", description)
     if descriptions:
         for start, end in reversed(descriptions[1:]):
@@ -266,24 +354,25 @@ def inject_page(page, manual, canonical):
     else:
         head += f"\n{description_tag}"
 
-    metadata = manual_metadata(manual, title, description, canonical, parsed.redirect)
+    title_tag = f"<title>{escape(title, quote=False)}</title>"
+    head = re.sub(r"(?s)<title>.*?</title>", lambda _: title_tag, head, count=1)
+    metadata = manual_metadata(manual, title, node, description, canonical, noindex)
     page.write_text(
         f"{head.rstrip()}\n{SEO_START}{metadata}{end_tag}{body}", encoding="utf-8"
     )
-    return parsed.redirect
+    return noindex
 
 
 def inject_site(dist):
     urls = [HOME]
+    pages = {manual: {page.name for page in (dist / manual).glob("*.html")} for manual in MANUALS}
     for manual in MANUALS:
         manual_url = f"{HOME}{manual}/"
         for page in sorted((dist / manual).glob("*.html")):
             url = manual_url if page.name == "index.html" else manual_url + quote(page.stem)
-            if not inject_page(page, manual, url):
+            if not inject_page(page, manual, url, pages):
                 urls.append(url)
-        url = f"{HOME}mono/{manual}"
-        if not inject_page(dist / "mono" / f"{manual}.html", manual, url):
-            urls.append(url)
+        inject_page(dist / "mono" / f"{manual}.html", manual, f"{HOME}mono/{manual}", pages)
 
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for url in sorted(urls):
@@ -295,7 +384,7 @@ def inject_site(dist):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Add SEO metadata to translated manuals")
+    parser = argparse.ArgumentParser(description="Finish the links, titles, and metadata of the site")
     parser.add_argument("dist", type=Path)
     inject_site(parser.parse_args().dist)
 

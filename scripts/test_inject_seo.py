@@ -19,6 +19,11 @@ NOTICE = (
     '原文: <a href="https://www.gnu.org/software/emacs/manual/html_node/emacs/Init-File.html" lang="en">'
     "https://www.gnu.org/software/emacs/manual/html_node/emacs/Init-File.html</a></div>"
 )
+PAGES = {
+    "emacs": {"index.html", "Init-File.html", "Easy-Customization.html"},
+    "elisp": {"index.html", "Init-File.html"},
+    "eintr": {"index.html"},
+}
 NAV = """<p class="nav-panel">
 <span class="nav-button"><span class="nav-label">次へ: </span><span
 class="nav-link"><a href="Authentication.html" accesskey="n"
@@ -153,7 +158,7 @@ class InjectPageTest(unittest.TestCase):
     def inject(self, html, manual="emacs", url="https://emacs-doc.conao3.com/emacs/Init-File"):
         path = Path(self.tmp.name) / "page.html"
         path.write_text(html, encoding="utf-8")
-        seo.inject_page(path, manual, url)
+        seo.inject_page(path, manual, url, PAGES)
         return path.read_text(encoding="utf-8")
 
     def description(self, html, **kwargs):
@@ -179,7 +184,7 @@ class InjectPageTest(unittest.TestCase):
         html = page("コマンド索引 (GNU Emacs マニュアル)", "Command Index (GNU Emacs Manual)", INDEX_BODY)
         self.assertEqual(
             self.description(html),
-            "GNU Emacs マニュアルの「コマンド索引」を PLaMo 翻訳で日本語に機械翻訳したページです。",
+            "GNU Emacs マニュアルの「コマンド索引 (Command Index)」を PLaMo 翻訳で日本語に機械翻訳したページです。",
         )
 
     def test_untranslated_page_falls_back_to_template(self):
@@ -187,12 +192,12 @@ class InjectPageTest(unittest.TestCase):
         html = page("リスト処理（Emacs Lispによるプログラミング）", "List Processing", body)
         self.assertEqual(
             self.description(html, manual="eintr"),
-            "Emacs Lisp プログラミング入門の「リスト処理」を PLaMo 翻訳で日本語に機械翻訳したページです。",
+            "Emacs Lisp プログラミング入門の「リスト処理 (List Processing)」を PLaMo 翻訳で日本語に機械翻訳したページです。",
         )
 
     def test_fallback_has_no_prohibited_symbols(self):
         html = page("コマンド索引 (GNU Emacs マニュアル)", "Command Index", INDEX_BODY)
-        self.assertNotRegex(self.description(html), "[·・—]")
+        self.assertNotRegex(self.inject(html), "[\u00b7\u30fb\u2014]|&mdash;")
 
     def test_mono_page_skips_front_matter(self):
         html = page("Emacs Lispによるプログラミング", "Programming in Emacs Lisp", MONO_BODY)
@@ -209,7 +214,7 @@ class InjectPageTest(unittest.TestCase):
         html = page("Initファイル (GNU Emacs マニュアル)", "Init File (GNU Emacs Manual)", SPLIT_BODY)
         once = self.inject(html)
         path = Path(self.tmp.name) / "page.html"
-        seo.inject_page(path, "emacs", "https://emacs-doc.conao3.com/emacs/Init-File")
+        seo.inject_page(path, "emacs", "https://emacs-doc.conao3.com/emacs/Init-File", PAGES)
         self.assertEqual(path.read_text(encoding="utf-8"), once)
         self.assertEqual(once.count(seo.SEO_START), 1)
 
@@ -267,7 +272,7 @@ class RedirectPageTest(unittest.TestCase):
 
     def inject(self, html, url="https://emacs-doc.conao3.com/emacs/Find-Init"):
         self.path.write_text(html, encoding="utf-8")
-        redirect = seo.inject_page(self.path, "emacs", url)
+        redirect = seo.inject_page(self.path, "emacs", url, PAGES)
         return redirect, self.path.read_text(encoding="utf-8")
 
     def test_redirect_page_is_detected_and_noindexed(self):
@@ -277,11 +282,11 @@ class RedirectPageTest(unittest.TestCase):
         head = out.partition("</head>")[0]
         self.assertIn(ROBOTS, head.partition(seo.SEO_START)[2])
         self.assertIn('<link rel="canonical" href="https://emacs-doc.conao3.com/emacs/Find-Init">', out)
-        self.assertIn('<meta http-equiv="Refresh" content="0; url=Init-File.html#Find-Init">', out)
+        self.assertIn('<meta http-equiv="Refresh" content="0; url=Init-File#Find-Init">', out)
 
     def test_redirect_injection_is_idempotent(self):
         _, once = self.inject(redirect_page("initファイルの検索 (GNU Emacs マニュアル)"))
-        self.assertTrue(seo.inject_page(self.path, "emacs", "https://emacs-doc.conao3.com/emacs/Find-Init"))
+        self.assertTrue(seo.inject_page(self.path, "emacs", "https://emacs-doc.conao3.com/emacs/Find-Init", PAGES))
         twice = self.path.read_text(encoding="utf-8")
         self.assertEqual(twice, once)
         self.assertEqual(twice.count(ROBOTS), 1)
@@ -298,8 +303,86 @@ class RedirectPageTest(unittest.TestCase):
         self.assertNotIn('name="robots"', out)
 
 
+class CleanUrlTest(unittest.TestCase):
+    def test_urls(self):
+        gnu = "https://www.gnu.org/software/emacs/manual/html_node/"
+        for url, expected in {
+            "Mark.html": "Mark",
+            "Mark.html#Mark-1": "Mark#Mark-1",
+            "insert_002dbuffer.html": "insert_002dbuffer",
+            "index.html": "./",
+            "index.html#Top": "./#Top",
+            "#Point": "#Point",
+            "/": "/",
+            "cons-1.png": "cons-1.png",
+            f"{gnu}elisp/Init-File.html#Init-File": "/elisp/Init-File#Init-File",
+            f"{gnu}emacs/index.html#Top": "/emacs/#Top",
+            f"{gnu}elisp/Removed.html": f"{gnu}elisp/Removed.html",
+            f"{gnu}org/index.html#Top": f"{gnu}org/index.html#Top",
+            "https://www.gnu.org/doc/doc.html": "https://www.gnu.org/doc/doc.html",
+            "mailto:a@example.com": "mailto:a@example.com",
+        }.items():
+            with self.subTest(url):
+                self.assertEqual(seo.clean_url(url, PAGES), expected)
+                self.assertEqual(seo.clean_url(expected, PAGES), expected)
+
+    def test_only_the_notice_keeps_the_gnu_link(self):
+        original = "https://www.gnu.org/software/emacs/manual/html_node/emacs/Init-File.html"
+        html = f'{NOTICE}\n<p><a\nhref="{original}">Init</a></p>'
+        out = seo.clean_links(html, PAGES)
+        self.assertEqual(out.count(f'href="{original}"'), 1)
+        self.assertIn('href="/emacs/Init-File"', out)
+
+    def test_text_that_looks_like_a_link_is_kept(self):
+        html = "<pre>href=&quot;a.html&quot; index.html</pre>"
+        self.assertEqual(seo.clean_links(html, PAGES), html)
+
+
+class SymbolTest(unittest.TestCase):
+    def test_replacements(self):
+        for html, expected in {
+            "マーク・リング": "マーク リング",
+            "S・T・ウー": "S T ウー",
+            "<b>ジョン</b>・<i>マッカーシー</i>": "<b>ジョン</b> <i>マッカーシー</i>",
+            "大文字・小文字": "大文字、小文字",
+            "コマンド・関数索引": "コマンド、関数索引",
+            '<a title="作成・削除">': '<a title="作成、削除">',
+            "空行&mdash;空である行": "空行、空である行",
+            "a list &mdash; or nil": "a list, or nil",
+            "<code>%</code>\u2014これは": "<code>%</code>、これは",
+        }.items():
+            with self.subTest(html):
+                self.assertEqual(seo.replace_symbols(html), expected)
+
+
+class TitleTest(unittest.TestCase):
+    def title(self, title, english, manual="emacs", is_index=False):
+        head = f'<meta name="keywords" content="{english}">'
+        node, full = seo.page_titles(manual, title, head, is_index)
+        self.assertEqual(seo.page_titles(manual, full, head, is_index), (node, full))
+        return full
+
+    def test_titles(self):
+        self.assertEqual(
+            self.title("Initファイル (GNU Emacs マニュアル)", "Init File (GNU Emacs Manual)"),
+            "Initファイル (Init File) | GNU Emacs マニュアル",
+        )
+        self.assertEqual(
+            self.title("GUD (GNU Emacs Manual) のコマンド", "Commands of GUD (GNU Emacs Manual)"),
+            "GUD のコマンド (Commands of GUD) | GNU Emacs マニュアル",
+        )
+        self.assertEqual(
+            self.title("defun (Programming in Emacs Lisp)", "defun (Programming in Emacs Lisp)", "eintr"),
+            "defun | Emacs Lisp プログラミング入門",
+        )
+        self.assertEqual(
+            self.title("トップ (GNU Emacs マニュアル)", "Top (GNU Emacs Manual)", is_index=True),
+            "GNU Emacs マニュアル (GNU Emacs Manual)",
+        )
+
+
 class InjectSiteTest(unittest.TestCase):
-    def test_sitemap_excludes_redirect_pages(self):
+    def test_sitemap_excludes_redirect_and_one_page_manuals(self):
         with tempfile.TemporaryDirectory() as tmp:
             dist = Path(tmp)
             (dist / "mono").mkdir()
@@ -327,7 +410,11 @@ class InjectSiteTest(unittest.TestCase):
                 ]
                 self.assertIn(f"{seo.HOME}emacs/Init-File", locs)
                 self.assertNotIn(f"{seo.HOME}emacs/Find-Init", locs)
-                self.assertEqual(len(locs), 1 + 2 * len(seo.MANUALS) + 1)
+                self.assertEqual(len(locs), 1 + len(seo.MANUALS) + 1)
+                self.assertFalse([loc for loc in locs if "/mono/" in loc])
+                for manual in seo.MANUALS:
+                    mono = (dist / "mono" / f"{manual}.html").read_text(encoding="utf-8")
+                    self.assertEqual(mono.count(ROBOTS), 1)
                 redirect = (dist / "emacs" / "Find-Init.html").read_text(encoding="utf-8")
                 self.assertEqual(redirect.count(ROBOTS), 1)
                 content = (dist / "emacs" / "Init-File.html").read_text(encoding="utf-8")
