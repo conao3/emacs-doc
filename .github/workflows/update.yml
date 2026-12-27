@@ -20,6 +20,10 @@ jobs:
         with:
           fetch-depth: 0
       - uses: cachix/install-nix-action@v32.1.1
+      - uses: nix-community/cache-nix-action@v7.0.2
+        with:
+          primary-key: nix-update-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
       - name: Extract the msgids of the latest Emacs manuals
         run: nix develop --command make fetch-latest pot
       - name: Build the site
