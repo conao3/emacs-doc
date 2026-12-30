@@ -16,6 +16,11 @@ MANUALS = {
     "eintr": "Emacs Lisp プログラミング入門",
 }
 SEO_START = "<!-- Manual SEO -->\n"
+ADSENSE_CLIENT = "ca-pub-6967466971667895"
+ADSENSE_SLOT = "5067519337"
+PRIVACY_URL = "https://s.conao3.com/ja/privacy/"
+AD_FOOTER_CLASS = "emacs-doc-ad-footer"
+AD_FOOTER = re.compile(rf'\n?<aside class="{AD_FOOTER_CLASS}"[^>]*>.*?</aside>', re.S)
 DESCRIPTION_MIN = 100
 DESCRIPTION_MAX = 130
 SENTENCE_MIN = 40
@@ -37,6 +42,7 @@ SENTENCE_END = "。！？"
 CLAUSE_END = "、，"
 SKIPPED_ELEMENTS = {"pre", "script", "style", "blockquote", "table"}
 SKIPPED_CLASSES = {
+    AD_FOOTER_CLASS,
     "mt-notice",
     "footnotes-segment",
     "region-contents",
@@ -45,7 +51,7 @@ SKIPPED_CLASSES = {
     "shortcontents",
 }
 TABLE_CLASSES = {"table", "ftable", "vtable"}
-CONTAINERS = SKIPPED_ELEMENTS | {"div", "dl"}
+CONTAINERS = SKIPPED_ELEMENTS | {"div", "dl", "aside"}
 BLOCKS = CONTAINERS | {
     "p", "ul", "ol", "dt", "dd", "li", "hr", "h1", "h2", "h3", "h4", "h5", "h6",
 }
@@ -261,6 +267,25 @@ def meta(key, value, attribute="name"):
     return f'<meta {attribute}="{key}" content="{escape(value)}">'
 
 
+def ad_footer():
+    return (
+        f'<aside class="{AD_FOOTER_CLASS}" lang="ja">\n'
+        '<div class="emacs-doc-ad" style="min-height:250px;overflow:hidden;margin:2em 0 1em;'
+        'padding:.75em;border:1px solid #dcdcdc;border-radius:6px;background:#fafaf5;box-sizing:border-box">\n'
+        '<div class="emacs-doc-ad-label" style="font-size:.8em;color:#666;margin-bottom:.5em">広告</div>\n'
+        f'<ins class="adsbygoogle" style="display:block" data-ad-client="{ADSENSE_CLIENT}" '
+        f'data-ad-slot="{ADSENSE_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins>\n'
+        '<script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>\n'
+        '</div>\n'
+        '<nav class="emacs-doc-ad-links" aria-label="サイト情報" '
+        'style="display:flex;flex-wrap:wrap;gap:1em;margin:1em 0;font-size:.9em">\n'
+        '<a href="/">トップページ</a>\n'
+        f'<a href="{PRIVACY_URL}" target="_blank" rel="noopener">プライバシーポリシー</a>\n'
+        '</nav>\n'
+        '</aside>'
+    )
+
+
 def manual_metadata(manual, title, node, description, canonical, noindex=False):
     manual_url = f"{HOME}{manual}/"
     crumbs = [(SITE_NAME, HOME), (MANUALS[manual], manual_url)]
@@ -307,6 +332,10 @@ def manual_metadata(manual, title, node, description, canonical, noindex=False):
         "locale": "ja_JP",
         "description": description,
     }
+    adsense = [] if noindex else [
+        f'<meta name="google-adsense-account" content="{ADSENSE_CLIENT}">',
+        f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>',
+    ]
     return "\n".join([
         *([meta("robots", "noindex, follow")] if noindex else []),
         meta("author", "conao3"),
@@ -319,6 +348,7 @@ def manual_metadata(manual, title, node, description, canonical, noindex=False):
         meta("twitter:card", "summary_large_image"),
         meta("twitter:site", "@conao_3"),
         meta("twitter:creator", "@conao_3"),
+        *adsense,
         '<script type="application/ld+json">',
         json.dumps(structured_data, ensure_ascii=False, indent=2).replace("</", r"<\/"),
         "</script>",
@@ -331,6 +361,7 @@ def inject_page(page, manual, canonical, pages):
     head, end_tag, body = html.partition("\n</head>")
     if not end_tag:
         raise ValueError(f"{page}: missing closing head tag")
+    body = AD_FOOTER.sub("", body)
     head = head.split(SEO_START, 1)[0]
     parsed = ManualHead(head)
     title = " ".join("".join(parsed.title_parts).split())
@@ -357,6 +388,10 @@ def inject_page(page, manual, canonical, pages):
     title_tag = f"<title>{escape(title, quote=False)}</title>"
     head = re.sub(r"(?s)<title>.*?</title>", lambda _: title_tag, head, count=1)
     metadata = manual_metadata(manual, title, node, description, canonical, noindex)
+    if not noindex:
+        if "</body>" not in body:
+            raise ValueError(f"{page}: missing closing body tag")
+        body = body.replace("</body>", f"{ad_footer()}\n</body>", 1)
     page.write_text(
         f"{head.rstrip()}\n{SEO_START}{metadata}{end_tag}{body}", encoding="utf-8"
     )

@@ -217,6 +217,52 @@ class InjectPageTest(unittest.TestCase):
         seo.inject_page(path, "emacs", "https://emacs-doc.conao3.com/emacs/Init-File", PAGES)
         self.assertEqual(path.read_text(encoding="utf-8"), once)
         self.assertEqual(once.count(seo.SEO_START), 1)
+        self.assertEqual(once.count('class="emacs-doc-ad-footer"'), 1)
+
+    def test_indexable_chapter_has_adsense_and_footer_links(self):
+        html = page("Initファイル (GNU Emacs マニュアル)", "Init File (GNU Emacs Manual)", SPLIT_BODY)
+        out = self.inject(html)
+        self.assertIn(
+            '<meta name="google-adsense-account" content="ca-pub-6967466971667895">', out
+        )
+        self.assertIn(
+            '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6967466971667895" crossorigin="anonymous"></script>',
+            out,
+        )
+        self.assertIn('<aside class="emacs-doc-ad-footer" lang="ja">', out)
+        self.assertIn(
+            '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6967466971667895" '
+            'data-ad-slot="5067519337" data-ad-format="auto" data-full-width-responsive="true"></ins>',
+            out,
+        )
+        self.assertIn('>広告</div>', out)
+        self.assertIn('<a href="/">トップページ</a>', out)
+        self.assertIn(
+            '<a href="https://s.conao3.com/ja/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>',
+            out,
+        )
+        self.assertIn("emacs-doc-ad-footer", seo.SKIPPED_CLASSES)
+
+    def test_ad_footer_does_not_change_description(self):
+        html = page("Initファイル (GNU Emacs マニュアル)", "Init File (GNU Emacs Manual)", SPLIT_BODY)
+        once = self.inject(html)
+        once_description = extract(once)["description"]
+        self.assertNotIn("広告", once_description)
+        self.assertNotIn("プライバシーポリシー", once_description)
+        path = Path(self.tmp.name) / "page.html"
+        seo.inject_page(path, "emacs", "https://emacs-doc.conao3.com/emacs/Init-File", PAGES)
+        twice = path.read_text(encoding="utf-8")
+        self.assertEqual(twice, once)
+        self.assertEqual(twice.count('class="emacs-doc-ad-footer"'), 1)
+        self.assertEqual(extract(twice)["description"], once_description)
+
+    def test_mono_page_has_no_adsense(self):
+        html = page("Emacs Lispによるプログラミング", "Programming in Emacs Lisp", MONO_BODY)
+        out = self.inject(html, manual="eintr", url="https://emacs-doc.conao3.com/mono/eintr")
+        self.assertNotIn("google-adsense-account", out)
+        self.assertNotIn("adsbygoogle", out)
+        self.assertNotIn("emacs-doc-ad-footer", out)
+        self.assertIn(ROBOTS, out)
 
     def test_description_is_escaped(self):
         body = '<p>エレクトリック文字は、&lt;、&gt;、&amp;、&quot;、&lt;/script&gt; です。</p>'
@@ -283,6 +329,9 @@ class RedirectPageTest(unittest.TestCase):
         self.assertIn(ROBOTS, head.partition(seo.SEO_START)[2])
         self.assertIn('<link rel="canonical" href="https://emacs-doc.conao3.com/emacs/Find-Init">', out)
         self.assertIn('<meta http-equiv="Refresh" content="0; url=Init-File#Find-Init">', out)
+        self.assertNotIn("google-adsense-account", out)
+        self.assertNotIn("adsbygoogle", out)
+        self.assertNotIn("emacs-doc-ad-footer", out)
 
     def test_redirect_injection_is_idempotent(self):
         _, once = self.inject(redirect_page("initファイルの検索 (GNU Emacs マニュアル)"))
@@ -419,6 +468,50 @@ class InjectSiteTest(unittest.TestCase):
                 self.assertEqual(redirect.count(ROBOTS), 1)
                 content = (dist / "emacs" / "Init-File.html").read_text(encoding="utf-8")
                 self.assertNotIn('name="robots"', content)
+                self.assertEqual(content.count("google-adsense-account"), 1)
+                self.assertEqual(content.count('class="emacs-doc-ad-footer"'), 1)
+                self.assertEqual(redirect.count("google-adsense-account"), 0)
+                self.assertEqual(redirect.count("adsbygoogle"), 0)
+                for manual in seo.MANUALS:
+                    mono = (dist / "mono" / f"{manual}.html").read_text(encoding="utf-8")
+                    self.assertEqual(mono.count("google-adsense-account"), 0)
+                    self.assertEqual(mono.count("adsbygoogle"), 0)
+
+
+class StaticSiteTest(unittest.TestCase):
+    def test_ads_txt_and_headers(self):
+        site = Path(__file__).resolve().parent.parent / "site"
+        self.assertEqual(
+            (site / "ads.txt").read_text(encoding="utf-8"),
+            "google.com, pub-6967466971667895, DIRECT, f08c47fec0942fa0\n",
+        )
+        self.assertIn(
+            "/ads.txt\n  Content-Type: text/plain; charset=utf-8",
+            (site / "_headers").read_text(encoding="utf-8"),
+        )
+
+    def test_index_has_adsense_and_privacy_link(self):
+        index = (Path(__file__).resolve().parent.parent / "site" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('<meta name="google-adsense-account" content="ca-pub-6967466971667895">', index)
+        self.assertIn(
+            'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6967466971667895',
+            index,
+        )
+        self.assertIn('data-ad-slot="5067519337"', index)
+        self.assertIn('>広告</div>', index)
+        self.assertIn(
+            '<a class="source" href="https://s.conao3.com/ja/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>',
+            index,
+        )
+
+    def test_404_has_no_adsense(self):
+        not_found = (Path(__file__).resolve().parent.parent / "site" / "404.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertNotIn("google-adsense-account", not_found)
+        self.assertNotIn("adsbygoogle", not_found)
 
 
 if __name__ == "__main__":
